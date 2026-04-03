@@ -1,0 +1,81 @@
+<% content_for :title, "Saved Tracks" %>
+
+<div class="page-header">
+  <h1 class="page-header__title">Saved Tracks</h1>
+  <% unless @error || @loading %>
+    <p class="page-header__subtitle"><%= @tracks.size %> track<%= @tracks.size == 1 ? "" : "s" %></p>
+  <% end %>
+</div>
+
+<% if @error %>
+  <div class="error-banner">Could not load saved tracks: <%= @error %></div>
+<% elsif @loading %>
+  <div class="loading-state">
+    <p class="loading-state__title">Building your track list…</p>
+    <p>We're checking which of your saved tracks have audio available. This only happens once — refresh in a moment.</p>
+    <meta http-equiv="refresh" content="8">
+  </div>
+<% elsif @tracks.empty? %>
+  <div class="empty-state">
+    <p class="empty-state__title">No saved tracks</p>
+    <p>Songs you like on Spotify will appear here.</p>
+  </div>
+<% else %>
+  <div class="tracks-section">
+    <table class="tracks-table">
+      <thead>
+        <tr>
+          <th class="th-num">#</th>
+          <th></th>
+          <th>Title</th>
+          <th>Album</th>
+          <th>Added</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @tracks.each_with_index do |item, i| %>
+          <% track = item["track"] %>
+          <tr>
+            <td class="track-row__num"><%= i + 1 %></td>
+            <td class="track-row__art">
+              <% art = track.dig("album", "images", -1, "url") || track.dig("album", "images", 0, "url") %>
+              <% if art %>
+                <img src="<%= art %>" alt="<%= track.dig("album", "name") %>">
+              <% end %>
+            </td>
+            <td>
+              <span class="track-row__title"><%= track["name"] %></span>
+              <span class="track-row__artist"><%= track["artists"]&.map { |a| a["name"] }&.join(", ") %></span>
+            </td>
+            <td class="track-row__album"><%= track.dig("album", "name") %></td>
+            <td class="track-row__date">
+              <% added = item["added_at"] %>
+              <% if added %>
+                <%= Date.parse(added).strftime("%b %-d, %Y") rescue added %>
+              <% end %>
+            </td>
+            <td>
+              <% url = track.dig("external_urls", "spotify") %>
+              <% if url %>
+                <a href="<%= url %>" target="_blank" rel="noopener" class="track-row__link">Open ↗</a>
+              <% end %>
+            </td>
+            <td>
+              <%= form_with url: track_analyses_path, method: :post, data: { turbo: false } do |f| %>
+                <%= f.hidden_field :spotify_track_id, value: track["id"] %>
+                <%= f.hidden_field :track_name,       value: track["name"] %>
+                <%= f.hidden_field :artist_name,      value: track["artists"]&.map { |a| a["name"] }&.join(", ") %>
+                <%= f.hidden_field :album_name,       value: track.dig("album", "name") %>
+                <%= f.hidden_field :album_art_url,    value: track.dig("album", "images", 0, "url") %>
+                <%= f.hidden_field :preview_url,      value: track["preview_url"] %>
+                <%= f.submit "Analyse", class: "btn-analyse" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -1,0 +1,51 @@
+<% content_for :title, "Analysed Tracks" %>
+
+<div class="page-header">
+  <h1 class="page-header__title">Analysed Tracks</h1>
+  <p class="page-header__subtitle"><%= @analyses.count %> track<%= @analyses.count == 1 ? "" : "s" %> analysed</p>
+</div>
+
+<% if @analyses.empty? %>
+  <div class="empty-state">
+    <p class="empty-state__title">No tracks analysed yet</p>
+    <p>Go to <a href="<%= tracks_path %>" style="color:var(--green)">Saved Tracks</a> and click "Analyse" on any track.</p>
+  </div>
+<% else %>
+  <div class="tracks-section">
+    <table class="tracks-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Track</th>
+          <th>Tempo</th>
+          <th>Loudness</th>
+          <th>Energy</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @analyses.each do |a| %>
+          <tr>
+            <td class="track-row__art">
+              <% if a.album_art_url.present? %>
+                <img src="<%= a.album_art_url %>" alt="<%= a.album_name %>">
+              <% end %>
+            </td>
+            <td>
+              <span class="track-row__title"><%= a.track_name %></span>
+              <span class="track-row__artist"><%= a.artist_name %></span>
+            </td>
+            <td class="track-row__album"><%= a.tempo ? "%.0f BPM" % a.tempo : "—" %></td>
+            <td class="track-row__album"><%= a.loudness ? "%.1f dB" % a.loudness : "—" %></td>
+            <td class="track-row__album"><%= a.energy ? "%.0f%%" % (a.energy * 100) : "—" %></td>
+            <td>
+              <a href="<%= track_analysis_path(a) %>" class="track-row__link" style="opacity:1">
+                <%= a.analysed? ? "View" : "Analyse" %> →
+              </a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

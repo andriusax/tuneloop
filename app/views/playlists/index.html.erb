@@ -1,0 +1,41 @@
+<% content_for :title, "Playlists" %>
+
+<div class="page-header">
+  <h1 class="page-header__title">Your Playlists</h1>
+  <% unless @error %>
+    <p class="page-header__subtitle"><%= @playlists.size %> playlist<%= @playlists.size == 1 ? "" : "s" %></p>
+  <% end %>
+</div>
+
+<% if @error %>
+  <div class="error-banner">Could not load playlists: <%= @error %></div>
+<% elsif @playlists.empty? %>
+  <div class="empty-state">
+    <p class="empty-state__title">No playlists found</p>
+    <p>Your Spotify playlists will appear here.</p>
+  </div>
+<% else %>
+  <div class="playlist-grid">
+    <% @playlists.each do |playlist| %>
+      <div class="playlist-card">
+        <% image = playlist.dig("images", 0, "url") %>
+        <% if image %>
+          <img src="<%= image %>" alt="<%= playlist["name"] %>" class="playlist-card__img">
+        <% else %>
+          <div class="playlist-card__img--placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
+            </svg>
+          </div>
+        <% end %>
+        <div class="playlist-card__name"><%= playlist["name"] %></div>
+        <div class="playlist-card__meta">
+          <%= playlist.dig("tracks", "total") %> tracks
+          <% if playlist.dig("owner", "display_name").present? %>
+            · by <%= playlist.dig("owner", "display_name") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

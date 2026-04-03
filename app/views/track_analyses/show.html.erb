@@ -1,0 +1,51 @@
+<% content_for :title, "#{@analysis.track_name} – Analysis" %>
+
+<div class="track-hero">
+  <% if @analysis.album_art_url.present? %>
+    <img src="<%= @analysis.album_art_url %>" alt="<%= @analysis.album_name %>" class="track-hero__art">
+  <% end %>
+  <div class="track-hero__info">
+    <p class="track-hero__label">Audio Analysis · ReccoBeats</p>
+    <h1 class="track-hero__title"><%= @analysis.track_name %></h1>
+    <p class="track-hero__meta"><%= @analysis.artist_name %> &nbsp;·&nbsp; <%= @analysis.album_name %></p>
+    <% if @analysis.analysed? %>
+      <span class="badge badge--premium" style="margin-top:0.75rem">Analysed</span>
+    <% end %>
+  </div>
+</div>
+
+<div class="analysis-body">
+  <% if @analysis.analysed? %>
+    <%= render "features", analysis: @analysis %>
+
+    <% recs = @analysis.parsed_recommendations %>
+    <% if recs.any? %>
+      <div class="recommendations">
+        <h2 class="recommendations__title">Similar Tracks</h2>
+        <ul class="recommendations__list">
+          <% recs.each do |rec| %>
+            <li class="rec-track">
+              <div class="rec-track__info">
+                <span class="rec-track__title"><%= rec["trackTitle"] %></span>
+                <span class="rec-track__artist"><%= rec["artists"]&.map { |a| a["name"] }&.join(", ") %></span>
+              </div>
+              <% if rec["href"].present? %>
+                <a href="<%= rec["href"] %>" target="_blank" rel="noopener" class="track-row__link">Open ↗</a>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  <% elsif @analysis.preview_url.blank? %>
+    <div class="empty-state">
+      <p class="empty-state__title">No audio preview available</p>
+      <p>Neither Spotify nor iTunes could provide a 30s preview for this track.</p>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p class="empty-state__title">Analysis failed</p>
+      <p>ReccoBeats could not process this track. Try clicking Analyse again.</p>
+    </div>
+  <% end %>
+</div>

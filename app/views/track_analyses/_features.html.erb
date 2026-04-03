@@ -1,0 +1,46 @@
+<%# ── Big-value cards (non 0–1 features) ───────────────────────────────── %>
+<div class="feature-grid feature-grid--top">
+
+  <div class="feature-card">
+    <div class="feature-card__label">Tempo</div>
+    <div class="feature-card__value"><%= analysis.tempo ? "%.0f" % analysis.tempo : "—" %></div>
+    <div class="feature-card__desc">Beats per minute</div>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-card__label">Loudness</div>
+    <div class="feature-card__value feature-card__value--sm">
+      <%= analysis.loudness.present? ? "#{"%.1f" % analysis.loudness} dB" : "—" %>
+    </div>
+    <div class="feature-card__desc">Average amplitude · range −60 to 0 dB</div>
+  </div>
+
+</div>
+
+<%# ── Bar cards (0–1 features) ─────────────────────────────────────────── %>
+<div class="feature-grid feature-grid--bars">
+
+  <% [
+    [ "Energy",           analysis.energy,           "Intensity and liveliness — high = powerful, fast, loud" ],
+    [ "Danceability",     analysis.danceability,      "How suitable for dancing based on rhythm, tempo and beat strength" ],
+    [ "Valence",          analysis.valence,           "Emotional positivity — high = happy/euphoric, low = sad/angry" ],
+    [ "Acousticness",     analysis.acousticness,      "Confidence the track is acoustic rather than electronic" ],
+    [ "Instrumentalness", analysis.instrumentalness,  "Likelihood of containing no vocals — above 0.5 = probably instrumental" ],
+    [ "Speechiness",      analysis.speechiness,       "Presence of spoken words — above 0.66 = mostly speech (podcast, rap)" ],
+    [ "Liveness",         analysis.liveness,          "Probability of a live audience being present — above 0.8 = very likely live" ],
+  ].each do |label, value, desc| %>
+    <div class="feature-card">
+      <div class="feature-card__label"><%= label %></div>
+      <div class="feature-card__value feature-card__value--sm">
+        <%= value.present? ? "%.0f%%" % (value * 100) : "—" %>
+      </div>
+      <% if value.present? %>
+        <div class="feature-bar">
+          <div class="feature-bar__fill" style="width: <%= (value * 100).round %>%"></div>
+        </div>
+      <% end %>
+      <div class="feature-card__desc"><%= desc %></div>
+    </div>
+  <% end %>
+
+</div>
