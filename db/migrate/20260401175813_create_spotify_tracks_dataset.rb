@@ -22,6 +22,6 @@ class CreateSpotifyTracksDataset < ActiveRecord::Migration[8.1]
     end
 
     add_index :spotify_tracks_dataset, :spotify_id
-    add_index :spotify_tracks_dataset, [:track_name, :artist_name]
+    add_index :spotify_tracks_dataset, [ :track_name, :artist_name ]
   end
 end

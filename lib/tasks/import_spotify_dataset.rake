@@ -2,7 +2,7 @@ require "csv"
 
 namespace :spotify do
   desc "Import Spotify tracks dataset from CSV. Usage: rails spotify:import_dataset[path/to/dataset.csv]"
-  task :import_dataset, [:csv_path] => :environment do |_, args|
+  task :import_dataset, [ :csv_path ] => :environment do |_, args|
     csv_path = args[:csv_path]
 
     unless csv_path && File.exist?(csv_path)

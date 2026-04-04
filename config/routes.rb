@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   get "/playlists",    to: "playlists#index",     as: :playlists
   get "/tracks", to: "tracks#index",  as: :tracks
 
-  resources :track_analyses, only: [:index, :create, :show]
+  resources :track_analyses, only: [ :index, :create, :show ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

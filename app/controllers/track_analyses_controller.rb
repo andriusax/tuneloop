@@ -77,7 +77,7 @@ class TrackAnalysesController < ApplicationController
     similar = SpotifyTracksDataset.similar_to(analysis, limit: 10, exclude_name: analysis.track_name)
     if similar.any?
       recs = similar.map do |t|
-        { "trackTitle" => t.track_name, "artists" => [{ "name" => t.artist_name }], "href" => nil }
+        { "trackTitle" => t.track_name, "artists" => [ { "name" => t.artist_name } ], "href" => nil }
       end
       analysis.update_column(:recommendations, recs.to_json)
     end
