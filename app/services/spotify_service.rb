@@ -2,7 +2,7 @@ class SpotifyService
   class ApiError       < StandardError; end
   class RateLimitError < ApiError; end
 
-  BASE_URL = "https://api.spotify.com/v1"
+  BASE_URL = "https://api.spotify.com/v1/"
 
   def initialize(user)
     @user = user
@@ -13,14 +13,14 @@ class SpotifyService
   end
 
   def playlists
-    response = @conn.get("/me/playlists?limit=50")
+    response = @conn.get("me/playlists?limit=50")
     raise_errors(response)
     JSON.parse(response.body)["items"] || []
   end
 
   def saved_tracks
     items = []
-    path  = "/me/tracks?limit=50"
+    path  = "me/tracks?limit=50"
 
     loop do
       response = @conn.get(path)
