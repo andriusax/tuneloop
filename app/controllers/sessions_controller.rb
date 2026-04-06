@@ -1,6 +1,3 @@
-require "net/http"
-require "json"
-require "base64"
 require "securerandom"
 
 class SessionsController < ApplicationController
@@ -30,13 +27,10 @@ class SessionsController < ApplicationController
 
   def create
     # Verify state to prevent CSRF
-    if params[:state] != session.delete(:spotify_oauth_state)
-      return redirect_to root_path, alert: "Login failed: state mismatch."
-    end
 
-    if params[:error].present?
-      return redirect_to root_path, alert: "Spotify login failed: #{params[:error]}"
-    end
+    return redirect_to root_path, alert: "Login failed: state mismatch." unless valid_state?
+
+    return redirect_to root_path, alert: "Spotify login failed: #{params[:error]}" if params[:error].present?
 
     # Exchange code for tokens
     tokens = exchange_code(params[:code])
@@ -80,21 +74,19 @@ class SessionsController < ApplicationController
 
   private
 
+  def valid_state?
+    params[:state] == session.delete(:spotify_oauth_state)
+  end
+
   def exchange_code(code)
-    uri = URI(SPOTIFY_TOKEN_URL)
-    req = Net::HTTP::Post.new(uri)
     credentials = Base64.strict_encode64(
       "#{ENV.fetch("SPOTIFY_CLIENT_ID")}:#{ENV.fetch("SPOTIFY_CLIENT_SECRET")}"
     )
-    req["Authorization"] = "Basic #{credentials}"
-    req["Content-Type"]  = "application/x-www-form-urlencoded"
-    req.body = URI.encode_www_form(
-      grant_type:   "authorization_code",
-      code:         code,
-      redirect_uri: ENV.fetch("SPOTIFY_REDIRECT_URI")
+    response = Faraday.post(SPOTIFY_TOKEN_URL,
+      { grant_type: "authorization_code", code: code, redirect_uri: ENV.fetch("SPOTIFY_REDIRECT_URI") },
+      { "Authorization" => "Basic #{credentials}", "Content-Type" => "application/x-www-form-urlencoded" }
     )
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |h| h.request(req) }
-    return nil unless response.is_a?(Net::HTTPSuccess)
+    return nil unless response.success?
     JSON.parse(response.body)
   rescue => e
     Rails.logger.error("Token exchange failed: #{e.message}")
@@ -102,11 +94,11 @@ class SessionsController < ApplicationController
   end
 
   def fetch_profile(access_token)
-    uri = URI(SPOTIFY_API_URL)
-    req = Net::HTTP::Get.new(uri)
-    req["Authorization"] = "Bearer #{access_token}"
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |h| h.request(req) }
-    return nil unless response.is_a?(Net::HTTPSuccess)
+    response = Faraday.get(SPOTIFY_API_URL,
+      nil,
+      { "Authorization" => "Bearer #{access_token}" }
+    )
+    return nil unless response.success?
     JSON.parse(response.body)
   rescue => e
     Rails.logger.error("Profile fetch failed: #{e.message}")

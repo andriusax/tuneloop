@@ -30,6 +30,7 @@ gem "solid_cable"
 
 # add gems here
 gem "simple_form"
+gem "faraday"
 
 
 
