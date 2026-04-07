@@ -86,11 +86,12 @@ class SessionsController < ApplicationController
       { grant_type: "authorization_code", code: code, redirect_uri: ENV.fetch("SPOTIFY_REDIRECT_URI") },
       { "Authorization" => "Basic #{credentials}", "Content-Type" => "application/x-www-form-urlencoded" }
     )
+
     return nil unless response.success?
     JSON.parse(response.body)
-  rescue => e
-    Rails.logger.error("Token exchange failed: #{e.message}")
-    nil
+    rescue => e
+      Rails.logger.error("Token exchange failed: #{e.message}")
+      nil
   end
 
   def fetch_profile(access_token)
