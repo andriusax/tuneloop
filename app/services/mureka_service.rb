@@ -2,8 +2,52 @@ class MurekaService
   # Stores the Mureka API base URL as a constant.
   BASE_URL = "https://api.mureka.ai"
 
+  # Builds a descriptive prompt string from a TrackAnalysis record's audio features.
+  # Each feature is mapped to human-readable descriptors for Mureka to interpret.
+  def self.build_prompt(analysis)
+    descriptors = []
+
+    # Tempo: BPM mapped to slow/mid/fast
+    descriptors << case analysis.tempo
+    when 0..90   then "slow tempo (#{analysis.tempo.round} BPM)"
+    when 90..120 then "mid tempo (#{analysis.tempo.round} BPM)"
+    else              "fast tempo (#{analysis.tempo.round} BPM)"
+    end
+
+    # Energy: 0-1 scale, how intense and active the track feels
+    descriptors << case analysis.energy
+    when 0..0.3 then "low energy, calm"
+    when 0.3..0.7 then "moderate energy"
+    else "high energy, intense"
+    end
+
+    # Danceability: 0-1 scale, how suitable for dancing
+    descriptors << (analysis.danceability > 0.6 ? "danceable" : "not danceable")
+
+    # Valence: 0-1 scale, musical positivity/happiness
+    descriptors << case analysis.valence
+    when 0..0.3 then "dark, melancholic mood"
+    when 0.3..0.6 then "bittersweet, neutral mood"
+    else "positive, happy mood"
+    end
+
+    # Acousticness: 0-1 scale, likelihood of being acoustic
+    descriptors << (analysis.acousticness > 0.5 ? "acoustic" : "electronic")
+
+    # Instrumentalness: 0-1 scale, predicts whether track has no vocals
+    descriptors << (analysis.instrumentalness > 0.5 ? "instrumental, no vocals" : "with vocals")
+
+    # Liveness: 0-1 scale, presence of audience in the recording
+    descriptors << (analysis.liveness > 0.8 ? "live recording" : "studio recording")
+
+    # Loudness: typically -60 to 0 dB
+    descriptors << (analysis.loudness > -8 ? "loud" : "quiet")
+
+    descriptors.join(", ")
+  end
+
   # Class method (called as MurekaService.generate(...)), takes a prompt keyword argument.
-  # Submits a song generation request to Mureka and returns a task_id for polling later.
+  # Submits an instrumental generation request to Mureka and returns a task_id for polling later.
   def self.generate(prompt:)
     # Sends a POST request to Mureka's instrumental endpoint — no lyrics required.
     # We describe the audio features as a style/mood prompt instead.
