@@ -452,6 +452,55 @@ main { min-height: calc(100vh - 60px); }
 
 .analysis-body { padding: 0 2.5rem 3rem; }
 
+/* ── Mureka AI generation ───────────────────────────────────── */
+.track-hero__mureka {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.btn--mureka {
+  background: var(--green);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 1.25rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn--mureka:hover { opacity: 0.85; }
+
+.mureka-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mureka-status--pending  { color: var(--gray); }
+.mureka-status--succeeded { color: var(--green); }
+.mureka-status--failed   { color: #e5534b; }
+
+.mureka-player {
+  width: 280px;
+}
+
+.mureka-powered {
+  font-size: 0.7rem;
+  color: var(--gray-muted);
+  text-align: center;
+  margin-top: -0.25rem;
+  max-width: 340px;
+  line-height: 1.5;
+}
+
 /* Loading status */
 .analysis-status {
   display: flex;

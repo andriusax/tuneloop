@@ -12,6 +12,36 @@
       <span class="badge badge--premium" style="margin-top:0.75rem">Analysed</span>
     <% end %>
   </div>
+
+  <%# Mureka AI generation section — shown only if the track has been analysed %>
+  <% if @analysis.analysed? %>
+    <div class="track-hero__mureka">
+      <% if @analysis.mureka_status.nil? %>
+        <%# No generation started yet — show the button with tooltip and Mureka credit %>
+        <%= button_to "Generate AI Soundtrack",
+              generate_mureka_track_analysis_path(@analysis),
+              method: :post,
+              class: "btn btn--mureka" %>
+        <p class="mureka-powered">Creates a new instrumental track inspired by this song's tempo, energy, mood and other audio features · Powered by Mureka</p>
+
+      <% elsif @analysis.mureka_status == "pending" %>
+        <%# Job is running in the background — show loading state with the prompt used %>
+        <p class="mureka-status mureka-status--pending">AI is cooking up something that fits the mood</p>
+        <p class="mureka-powered">Pls refresh the page in ~1 min</p>
+
+      <% elsif @analysis.mureka_status == "succeeded" %>
+        <%# Generation complete — show audio player %>
+        <p class="mureka-status mureka-status--succeeded">Your AI soundtrack is ready — hit play!</p>
+        <audio controls src="<%= @analysis.mureka_song_url %>" class="mureka-player"></audio>
+
+      <% elsif @analysis.mureka_status == "failed" %>
+        <%# Generation failed — show error and retry button %>
+        <p class="mureka-status mureka-status--failed">Generation failed.</p>
+        <%= button_to "Retry", generate_mureka_track_analysis_path(@analysis),
+              method: :post, class: "btn btn--mureka" %>
+      <% end %>
+    </div>
+  <% end %>
 </div>
 
 <div class="analysis-body">

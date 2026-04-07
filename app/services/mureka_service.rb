@@ -53,7 +53,7 @@ class MurekaService
     # We describe the audio features as a style/mood prompt instead.
     response = Faraday.post("#{BASE_URL}/v1/instrumental/generate",
       { prompt: prompt }.to_json,
-      { "Authorization" => "Bearer #{ENV.fetch("MUREKA_API_KEY")}", "Content-Type" => "application/json" }
+      { "Authorization" => "Bearer #{ENV["MUREKA_API_KEY"]}", "Content-Type" => "application/json" }
     )
 
     # If the response isn't a 2xx, logs the error and returns nil.
@@ -76,7 +76,7 @@ class MurekaService
     # Sends a GET request to the query endpoint with the task_id in the URL and auth header.
     response = Faraday.get("#{BASE_URL}/v1/instrumental/query/#{task_id}",
       nil,
-      { "Authorization" => "Bearer #{ENV.fetch("MUREKA_API_KEY")}" }
+      { "Authorization" => "Bearer #{ENV["MUREKA_API_KEY"]}" }
     )
 
     # If the response isn't a 2xx, logs the error and returns nil.

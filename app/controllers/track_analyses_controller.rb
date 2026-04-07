@@ -89,4 +89,15 @@ class TrackAnalysesController < ApplicationController
   def show
     @analysis = current_user.track_analyses.find(params[:id])
   end
+
+  # POST /track_analyses/:id/generate_mureka
+  # Enqueues a background job to generate an AI instrumental via Mureka.
+  # Sets mureka_status to "pending" immediately so the UI can show a loading state.
+  def generate_mureka
+    @analysis = current_user.track_analyses.find(params[:id])
+    @analysis.update_column(:mureka_status, "pending")
+    GenerateMurekaTrackJob.perform_later(@analysis.id)
+    # Redirect back to the analysis page immediately with a notice — the job runs in the background.
+    redirect_to track_analysis_path(@analysis), notice: "Generating AI instrumental — check back in ~1 minute."
+  end
 end
