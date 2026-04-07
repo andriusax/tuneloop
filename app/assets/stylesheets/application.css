@@ -479,6 +479,23 @@ main { min-height: calc(100vh - 60px); }
 .track-row__album { color: var(--gray-muted); font-size: 0.8rem; }
 .track-row__date  { color: var(--gray-muted); font-size: 0.78rem; white-space: nowrap; }
 
+/* mobile table  */
+@media (max-width: 768px) {
+  .th-album,
+  .th-date {
+    display: none;
+  }
+
+  .track-row__album,
+  .track-row__date {
+    display: none;
+  }
+
+  .th-title, .track-row__info {
+    width: auto;
+  }
+}
+
 .track-row__link {
   color: var(--green);
   font-size: 0.78rem;
