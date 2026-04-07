@@ -1,3 +1,5 @@
+@import "navbar";
+@import "tables";
 /*
  * This is a manifest file that'll be compiled into application.css.
  */
@@ -48,81 +50,6 @@ button, input, select { font: inherit; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface-4); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #555; }
-
-/* ── Navigation ────────────────────────────────────────────── */
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 0 2rem;
-  height: 60px;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid var(--border);
-}
-
-.nav__brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  color: var(--white);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.nav__logo {
-  width: 26px;
-  height: 26px;
-  color: var(--green);
-  flex-shrink: 0;
-}
-
-.nav__links {
-  display: flex;
-  gap: 2px;
-  flex: 1;
-}
-
-.nav__link {
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  color: var(--gray);
-  font-weight: 500;
-  font-size: 0.875rem;
-  transition: color var(--transition), background var(--transition);
-  position: relative;
-}
-
-.nav__link:hover { color: var(--white); background: var(--surface-2); }
-.nav__link--active { color: var(--white); background: var(--surface-2); }
-
-.nav__logout {
-  background: transparent;
-  border: 1px solid var(--surface-4);
-  color: var(--gray);
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transition: border-color var(--transition), color var(--transition), background var(--transition);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.nav__logout:hover {
-  border-color: var(--white);
-  color: var(--white);
-  background: var(--surface-2);
-}
 
 /* ── Flash messages ────────────────────────────────────────── */
 .flash {
@@ -482,107 +409,6 @@ main { min-height: calc(100vh - 60px); }
   line-height: 1.4;
 }
 
-/* ── Saved Tracks ──────────────────────────────────────────── */
-.tracks-section { padding: 0 2.5rem 3rem; }
-
-.tracks-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tracks-table thead th {
-  padding: 0 12px 10px;
-  text-align: left;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gray-muted);
-  border-bottom: 1px solid var(--border);
-}
-
-.tracks-table thead th.th-num {
-  width: 44px;
-  text-align: center;
-}
-
-.tracks-table tbody tr {
-  border-radius: var(--radius-sm);
-  transition: background var(--transition);
-}
-
-.tracks-table tbody tr:hover { background: var(--surface-2); }
-
-.tracks-table tbody td {
-  padding: 6px 12px;
-  vertical-align: middle;
-}
-
-.track-row__num {
-  text-align: center;
-  color: var(--gray-muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  width: 44px;
-}
-
-.track-row__art { width: 52px; padding-right: 4px; }
-
-.track-row__art img {
-  width: 42px;
-  height: 42px;
-  border-radius: 4px;
-  object-fit: cover;
-  box-shadow: var(--shadow-sm);
-}
-
-.track-row__title {
-  font-weight: 600;
-  font-size: 0.875rem;
-  display: block;
-  line-height: 1.3;
-  margin-bottom: 2px;
-}
-
-.track-row__artist {
-  color: var(--gray-muted);
-  font-size: 0.78rem;
-  display: block;
-}
-
-.track-row__album { color: var(--gray-muted); font-size: 0.8rem; }
-.track-row__date  { color: var(--gray-muted); font-size: 0.78rem; white-space: nowrap; }
-
-.track-row__link {
-  color: var(--green);
-  font-size: 0.78rem;
-  font-weight: 600;
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.tracks-table tbody tr:hover .track-row__link { opacity: 1; }
-.track-row__link:hover { color: var(--green-hover); }
-
-/* ── Analyse button (saved tracks table) ──────────────────── */
-.btn-analyse {
-  background: transparent;
-  border: 1px solid var(--green);
-  color: var(--green);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition);
-  white-space: nowrap;
-}
-
-.btn-analyse:hover {
-  background: var(--green);
-  color: #000;
-}
 
 /* ── Track analysis page ───────────────────────────────────── */
 .track-hero {
