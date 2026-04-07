@@ -1,3 +1,4 @@
+@import "navbar";
 /*
  * This is a manifest file that'll be compiled into application.css.
  */
@@ -48,81 +49,6 @@ button, input, select { font: inherit; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface-4); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #555; }
-
-/* ── Navigation ────────────────────────────────────────────── */
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 0 2rem;
-  height: 60px;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid var(--border);
-}
-
-.nav__brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  color: var(--white);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.nav__logo {
-  width: 26px;
-  height: 26px;
-  color: var(--green);
-  flex-shrink: 0;
-}
-
-.nav__links {
-  display: flex;
-  gap: 2px;
-  flex: 1;
-}
-
-.nav__link {
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  color: var(--gray);
-  font-weight: 500;
-  font-size: 0.875rem;
-  transition: color var(--transition), background var(--transition);
-  position: relative;
-}
-
-.nav__link:hover { color: var(--white); background: var(--surface-2); }
-.nav__link--active { color: var(--white); background: var(--surface-2); }
-
-.nav__logout {
-  background: transparent;
-  border: 1px solid var(--surface-4);
-  color: var(--gray);
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transition: border-color var(--transition), color var(--transition), background var(--transition);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.nav__logout:hover {
-  border-color: var(--white);
-  color: var(--white);
-  background: var(--surface-2);
-}
 
 /* ── Flash messages ────────────────────────────────────────── */
 .flash {
