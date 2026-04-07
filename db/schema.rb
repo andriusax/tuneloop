@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_01_175813) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_07_222457) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -172,6 +172,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_01_175813) do
     t.float "liveness"
     t.float "loudness"
     t.integer "mode"
+    t.string "mureka_song_url"
+    t.string "mureka_status"
     t.string "preview_url"
     t.text "recommendations"
     t.float "speechiness"
