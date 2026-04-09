@@ -18,6 +18,21 @@
   <% if @analysis.analysed? %>
     <%= render "features", analysis: @analysis %>
 
+    <% if @analysis.preview_url.present? %>
+      <div class="stem-section">
+        <% if @analysis.stem_status == "succeeded" %>
+          <%# Stems are ready — shown in Step 5 %>
+        <% elsif @analysis.stem_status == "processing" %>
+          <p class="stem-section__status">Splitting stems — this may take a minute...</p>
+        <% elsif @analysis.stem_status == "failed" %>
+          <p class="stem-section__status stem-section__status--error">Stem separation failed. Please try again.</p>
+          <%= button_to "Split Stems", generate_stems_track_analysis_path(@analysis), method: :post, class: "btn-analyse" %>
+        <% else %>
+          <%= button_to "Split Stems", generate_stems_track_analysis_path(@analysis), method: :post, class: "btn-analyse" %>
+        <% end %>
+      </div>
+    <% end %>
+
     <% recs = @analysis.parsed_recommendations %>
     <% if recs.any? %>
       <div class="recommendations">

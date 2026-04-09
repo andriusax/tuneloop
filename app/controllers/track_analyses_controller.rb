@@ -92,4 +92,19 @@ class TrackAnalysesController < ApplicationController
   def show
     @analysis = current_user.track_analyses.find(params[:id])
   end
+
+  # POST /track_analyses/:id/generate_stems
+  def generate_stems
+    analysis = current_user.track_analyses.find(params[:id])
+
+    if analysis.preview_url.blank?
+      return redirect_to track_analysis_path(analysis),
+        alert: "No audio preview available — cannot split stems."
+    end
+
+    GenerateStemsJob.perform_later(analysis.id)
+    analysis.update_column(:stem_status, "processing")
+
+    redirect_to track_analysis_path(analysis), notice: "Stem separation started — this may take a minute."
+  end
 end
