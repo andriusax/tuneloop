@@ -1,4 +1,7 @@
 <% content_for :title, "#{@analysis.track_name} – Analysis" %>
+<% if @analysis.stem_status == "processing" %>
+  <meta http-equiv="refresh" content="5">
+<% end %>
 
 <div class="track-hero">
   <% if @analysis.album_art_url.present? %>
