@@ -654,14 +654,15 @@ main { min-height: calc(100vh - 60px); }
 
 .stem-player {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1rem;
 }
 
 .stem-player__track {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: var(--radius);
@@ -672,10 +673,9 @@ main { min-height: calc(100vh - 60px); }
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--white);
-  min-width: 90px;
 }
 
 .stem-player__audio {
-  flex: 1;
+  width: 100%;
   height: 36px;
 }
