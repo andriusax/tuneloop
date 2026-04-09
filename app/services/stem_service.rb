@@ -47,13 +47,10 @@ class StemService
     req["X-License-Key"] = ENV["LALAL_API_KEY"]
     req["Content-Type"] = "application/json"
     req.body = {
-      split_input: {
-        source_id: source_id,
-        presets: {
-          stem: "vocals",
-          splitter: "phoenix",
-          encoder_format: "mp3"
-        }
+      source_id: source_id,
+      presets: {
+        stem: "vocals",
+        encoder_format: "mp3"
       }
     }.to_json
 
@@ -66,7 +63,7 @@ class StemService
       return nil
     end
 
-    JSON.parse(response.body)["task"]&.dig("id")
+    JSON.parse(response.body)["task_id"]
   rescue => e
     Rails.logger.error("StemService#submit error: #{e.message}")
     nil
@@ -79,7 +76,7 @@ class StemService
     req = Net::HTTP::Post.new(uri)
     req["X-License-Key"] = ENV["LALAL_API_KEY"]
     req["Content-Type"] = "application/json"
-    req.body = { ids: [ task_id ] }.to_json
+    req.body = { task_ids: [ task_id ] }.to_json
 
     response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, read_timeout: 30) do |http|
       http.request(req)
@@ -94,7 +91,7 @@ class StemService
     task = body.dig("result", task_id)
     return nil unless task && task["status"] == "success"
 
-    tracks = task["tracks"] || []
+    tracks = task.dig("result", "tracks") || []
     vocal_url        = tracks.find { |t| t["type"] == "stem" }&.dig("url")
     instrumental_url = tracks.find { |t| t["type"] == "back" }&.dig("url")
 
