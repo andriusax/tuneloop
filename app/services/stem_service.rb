@@ -47,11 +47,13 @@ class StemService
     req["X-License-Key"] = ENV["LALAL_API_KEY"]
     req["Content-Type"] = "application/json"
     req.body = {
-      id: source_id,
-      presets: {
-        stem: "vocals",
-        splitter: "phoenix",
-        encoder_format: "mp3"
+      split_input: {
+        source_id: source_id,
+        presets: {
+          stem: "vocals",
+          splitter: "phoenix",
+          encoder_format: "mp3"
+        }
       }
     }.to_json
 
