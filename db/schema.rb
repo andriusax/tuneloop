@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_09_211806) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_09_214145) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -180,6 +180,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_211806) do
     t.float "speechiness"
     t.string "spotify_track_id", null: false
     t.string "stem_status"
+    t.string "stem_task_id"
     t.float "tempo"
     t.string "track_name"
     t.datetime "updated_at", null: false

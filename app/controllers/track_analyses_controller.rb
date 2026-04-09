@@ -27,7 +27,10 @@ class TrackAnalysesController < ApplicationController
     )
 
     if dataset_track
+      preview_url = params[:preview_url].presence
+      preview_url ||= DeezerService.preview_url(track_name: params[:track_name], artist_name: params[:artist_name])
       analysis.update!(
+        preview_url:      preview_url,
         tempo:            dataset_track.tempo,
         energy:           dataset_track.energy,
         danceability:     dataset_track.danceability,
