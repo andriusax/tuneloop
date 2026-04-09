@@ -102,8 +102,8 @@ class TrackAnalysesController < ApplicationController
         alert: "No audio preview available — cannot split stems."
     end
 
-    GenerateStemsJob.perform_later(analysis.id)
     analysis.update_column(:stem_status, "processing")
+    GenerateStemsJob.perform_later(analysis.id)
 
     redirect_to track_analysis_path(analysis), notice: "Stem separation started — this may take a minute."
   end
