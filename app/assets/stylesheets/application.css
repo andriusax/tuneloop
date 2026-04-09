@@ -654,12 +654,13 @@ main { min-height: calc(100vh - 60px); }
 
 .stem-player {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 480px;
+  flex-direction: row;
+  gap: 1rem;
+  max-width: 960px;
 }
 
 .stem-player__track {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 0.75rem;
