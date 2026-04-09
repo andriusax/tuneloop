@@ -21,7 +21,17 @@
     <% if @analysis.preview_url.present? %>
       <div class="stem-section">
         <% if @analysis.stem_status == "succeeded" %>
-          <%# Stems are ready — shown in Step 5 %>
+          <h2 class="stem-section__title">Stems</h2>
+          <div class="stem-player">
+            <div class="stem-player__track">
+              <span class="stem-player__label">Vocals</span>
+              <audio controls src="<%= @analysis.vocal_stem_url %>" class="stem-player__audio"></audio>
+            </div>
+            <div class="stem-player__track">
+              <span class="stem-player__label">Instrumental</span>
+              <audio controls src="<%= @analysis.instrumental_stem_url %>" class="stem-player__audio"></audio>
+            </div>
+          </div>
         <% elsif @analysis.stem_status == "processing" %>
           <p class="stem-section__status">Splitting stems — this may take a minute...</p>
         <% elsif @analysis.stem_status == "failed" %>
