@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_01_175813) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_09_211806) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -167,20 +167,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_01_175813) do
     t.datetime "created_at", null: false
     t.float "danceability"
     t.float "energy"
+    t.string "instrumental_stem_url"
     t.float "instrumentalness"
     t.integer "key"
     t.float "liveness"
     t.float "loudness"
     t.integer "mode"
+    t.string "mureka_song_url"
+    t.string "mureka_status"
     t.string "preview_url"
     t.text "recommendations"
     t.float "speechiness"
     t.string "spotify_track_id", null: false
+    t.string "stem_status"
     t.float "tempo"
     t.string "track_name"
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.float "valence"
+    t.string "vocal_stem_url"
     t.index ["user_id", "spotify_track_id"], name: "index_track_analyses_on_user_id_and_spotify_track_id", unique: true
     t.index ["user_id"], name: "index_track_analyses_on_user_id"
   end
