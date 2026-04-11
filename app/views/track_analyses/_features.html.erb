@@ -1,46 +1,64 @@
-<%# ── Big-value cards (non 0–1 features) ───────────────────────────────── %>
-<div class="feature-grid feature-grid--top">
+<%= form_with url: similar_track_analyses_path, method: :get, data: { turbo_frame: "similar-results" } do %>
 
-  <div class="feature-card">
-    <div class="feature-card__label">Tempo</div>
-    <div class="feature-card__value"><%= analysis.tempo ? "%.0f" % analysis.tempo : "—" %></div>
-    <div class="feature-card__desc">Beats per minute</div>
-  </div>
+  <%# ── Big-value cards (non 0–1 features) ─────────────────────────────── %>
+  <div class="feature-grid feature-grid--top">
 
-  <div class="feature-card">
-    <div class="feature-card__label">Loudness</div>
-    <div class="feature-card__value feature-card__value--sm">
-      <%= analysis.loudness.present? ? "#{"%.1f" % analysis.loudness} dB" : "—" %>
-    </div>
-    <div class="feature-card__desc">Average amplitude · range −60 to 0 dB</div>
-  </div>
-
-</div>
-
-<%# ── Bar cards (0–1 features) ─────────────────────────────────────────── %>
-<div class="feature-grid feature-grid--bars">
-
-  <% [
-    [ "Energy",           analysis.energy,           "Intensity and liveliness — high = powerful, fast, loud" ],
-    [ "Danceability",     analysis.danceability,      "How suitable for dancing based on rhythm, tempo and beat strength" ],
-    [ "Valence",          analysis.valence,           "Emotional positivity — high = happy/euphoric, low = sad/angry" ],
-    [ "Acousticness",     analysis.acousticness,      "Confidence the track is acoustic rather than electronic" ],
-    [ "Instrumentalness", analysis.instrumentalness,  "Likelihood of containing no vocals — above 0.5 = probably instrumental" ],
-    [ "Speechiness",      analysis.speechiness,       "Presence of spoken words — above 0.66 = mostly speech (podcast, rap)" ],
-    [ "Liveness",         analysis.liveness,          "Probability of a live audience being present — above 0.8 = very likely live" ],
-  ].each do |label, value, desc| %>
     <div class="feature-card">
-      <div class="feature-card__label"><%= label %></div>
-      <div class="feature-card__value feature-card__value--sm">
-        <%= value.present? ? "%.0f%%" % (value * 100) : "—" %>
+      <div class="feature-card__label">Tempo</div>
+      <div class="feature-card__value" id="display-tempo">
+        <%= analysis.tempo ? "%.0f" % analysis.tempo : "120" %>
       </div>
-      <% if value.present? %>
+      <input class="feature-slider" type="range" name="tempo" min="40" max="220" step="1"
+             value="<%= analysis.tempo ? analysis.tempo.round : 120 %>"
+             oninput="document.getElementById('display-tempo').textContent = Math.round(this.value)">
+      <div class="feature-card__desc">Beats per minute</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-card__label">Loudness</div>
+      <div class="feature-card__value feature-card__value--sm">
+        <%= analysis.loudness.present? ? "#{"%.1f" % analysis.loudness} dB" : "—" %>
+      </div>
+      <% if analysis.loudness.present? %>
         <div class="feature-bar">
-          <div class="feature-bar__fill" style="width: <%= (value * 100).round %>%"></div>
+          <div class="feature-bar__fill" style="width: <%= [((analysis.loudness + 60) / 60.0 * 100).round, 100].min %>%"></div>
         </div>
       <% end %>
-      <div class="feature-card__desc"><%= desc %></div>
+      <div class="feature-card__desc">Average amplitude · range −60 to 0 dB</div>
     </div>
-  <% end %>
 
-</div>
+  </div>
+
+  <%# ── Slider cards (0–1 features) ────────────────────────────────────── %>
+  <div class="feature-grid feature-grid--bars">
+
+    <% [
+      [ "Energy",           "energy",           analysis.energy,           "Intensity and liveliness — high = powerful, fast, loud" ],
+      [ "Danceability",     "danceability",      analysis.danceability,     "How suitable for dancing based on rhythm, tempo and beat strength" ],
+      [ "Valence",          "valence",           analysis.valence,          "Emotional positivity — high = happy/euphoric, low = sad/angry" ],
+      [ "Acousticness",     "acousticness",      analysis.acousticness,     "Confidence the track is acoustic rather than electronic" ],
+      [ "Instrumentalness", "instrumentalness",  analysis.instrumentalness, "Likelihood of containing no vocals — above 0.5 = probably instrumental" ],
+      [ "Speechiness",      "speechiness",       analysis.speechiness,      "Presence of spoken words — above 0.66 = mostly speech (podcast, rap)" ],
+      [ "Liveness",         "liveness",          analysis.liveness,         "Probability of a live audience being present — above 0.8 = very likely live" ],
+    ].each do |label, key, value, desc| %>
+      <div class="feature-card">
+        <div class="feature-card__label"><%= label %></div>
+        <div class="feature-card__value feature-card__value--sm" id="display-<%= key %>">
+          <%= value.present? ? "%.0f%%" % (value * 100) : "—" %>
+        </div>
+        <input class="feature-slider" type="range" name="<%= key %>" min="0" max="1" step="0.01"
+               value="<%= value.present? ? value.round(2) : 0.5 %>"
+               oninput="document.getElementById('display-<%= key %>').textContent = Math.round(this.value * 100) + '%'">
+        <div class="feature-card__desc"><%= desc %></div>
+      </div>
+    <% end %>
+
+  </div>
+
+  <div class="similar-actions">
+    <button type="submit" class="btn-similar">Get Similar</button>
+  </div>
+
+<% end %>
+
+<turbo-frame id="similar-results"></turbo-frame>

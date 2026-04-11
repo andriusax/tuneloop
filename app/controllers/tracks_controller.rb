@@ -1,6 +1,11 @@
 class TracksController < ApplicationController
   before_action :require_login
 
+  def preview
+    url = DeezerService.preview_url(track_name: params[:track_name], artist_name: params[:artist_name])
+    render json: { url: url }
+  end
+
   def index
     cached = Rails.cache.read(CacheUserTracksJob.cache_key(current_user.id))
 

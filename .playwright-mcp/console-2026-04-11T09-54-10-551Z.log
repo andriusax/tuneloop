@@ -1,0 +1,119 @@
+[      38ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[    6879ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[    7884ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[    8434ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[    8542ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[    8734ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   11193ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   11616ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   11808ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   11942ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   12800ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   12854ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   13055ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   13266ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   13732ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   13883ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   14427ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   14638ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   16933ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   17137ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   17317ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   17445ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[   53578ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  134695ms] [WARNING] The resource https://127.0.0.1:3000/assets/tables-b18ee6a2.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://127.0.0.1:3000/:0
+[  147217ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=a02a060159bd5fb141bbf2e8ac6ce0d7&show_dialog=true' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[  147218ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=a02a060159bd5fb141bbf2e8ac6ce0d7&show_dialog=true:0
+[  147218ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  147473ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  156200ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  162651ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  169056ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  214967ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  216144ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  216302ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  216496ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  217161ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  218756ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  238236ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=4b8cbbcab21237d1f688e5eefbb609bf&show_dialog=true' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[  238236ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=4b8cbbcab21237d1f688e5eefbb609bf&show_dialog=true:0
+[  238237ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  238600ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  242719ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  249434ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  253675ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  257484ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  258222ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  258366ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  429404ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=73246f97b80fb0e50e6dc65ef6be5c4f&show_dialog=true' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[  429404ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=73246f97b80fb0e50e6dc65ef6be5c4f&show_dialog=true:0
+[  429406ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  430143ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  432342ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  452172ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  456227ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  459995ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  461792ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  465482ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  466173ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  466376ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  468083ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  471027ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  474001ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  475274ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  477218ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  480551ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  483039ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  486676ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  494270ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  494506ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  686035ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=7759bec61d6e263277c655b0b9aa28ab&show_dialog=true' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[  686036ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=7759bec61d6e263277c655b0b9aa28ab&show_dialog=true:0
+[  686037ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  686264ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  688816ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  690844ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  693654ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  696553ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  700831ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  702140ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  702304ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  702460ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  702663ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  702860ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  703037ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  704541ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  704712ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  704895ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  705075ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  705341ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  705517ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  705690ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  705916ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  706134ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Content) @ https://127.0.0.1:3000/track_analyses/save_track:0
+[  708362ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  937351ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=da9b67070eb6f819434075a68c363495&show_dialog=true' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[  937352ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=da9b67070eb6f819434075a68c363495&show_dialog=true:0
+[  937354ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  937412ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[  939282ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7

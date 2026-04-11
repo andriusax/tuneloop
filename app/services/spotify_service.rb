@@ -18,6 +18,35 @@ class SpotifyService
     JSON.parse(response.body)["items"] || []
   end
 
+  def tracks(ids)
+    return [] if ids.empty?
+    response = @conn.get("tracks?ids=#{ids.first(50).join(",")}")
+    if response.success?
+      JSON.parse(response.body)["tracks"]&.compact || []
+    else
+      # Batch endpoint restricted — fetch individually in parallel
+      threads = ids.first(50).map do |id|
+        Thread.new { fetch_track(id) }
+      end
+      threads.map(&:value).compact
+    end
+  end
+
+  def tracks_saved?(ids)
+    return [] if ids.empty?
+    response = @conn.get("me/tracks/contains?ids=#{ids.first(50).join(",")}")
+    return Array.new(ids.size, false) unless response.success?
+    JSON.parse(response.body)
+  end
+
+  def save_track(id)
+    response = @conn.put("me/tracks") do |req|
+      req.headers["Content-Type"] = "application/json"
+      req.body = JSON.generate({ ids: [ id ] })
+    end
+    response.success?
+  end
+
   def saved_tracks
     items = []
     path  = "me/tracks?limit=50"
@@ -35,6 +64,13 @@ class SpotifyService
   end
 
   private
+
+  def fetch_track(id)
+    response = @conn.get("tracks/#{id}")
+    response.success? ? JSON.parse(response.body) : nil
+  rescue StandardError
+    nil
+  end
 
   def raise_errors(response)
     return if response.success?

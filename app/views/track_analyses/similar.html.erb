@@ -1,0 +1,44 @@
+<turbo-frame id="similar-results">
+  <div class="recommendations">
+    <h2 class="recommendations__title">Matching Tracks</h2>
+    <% if @similar_tracks.any? %>
+      <ul class="recommendations__list">
+        <% @similar_tracks.each do |track| %>
+          <% art_url = @artwork[track.spotify_id] %>
+          <% preview_url = @previews[track.spotify_id] %>
+          <li class="rec-track">
+            <% if art_url.present? %>
+              <img src="<%= art_url %>" alt="<%= track.album_name %>" class="rec-track__art">
+            <% else %>
+              <div class="rec-track__art rec-track__art--placeholder"></div>
+            <% end %>
+            <div class="rec-track__info">
+              <span class="rec-track__title"><%= track.track_name %></span>
+              <span class="rec-track__artist"><%= track.artist_name %></span>
+            </div>
+            <% if preview_url.present? %>
+              <button class="rec-track__play" onclick="togglePreview(this, '<%= preview_url %>')" aria-label="Play preview">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            <% end %>
+            <a class="rec-track__open"
+               href="https://open.spotify.com/track/<%= track.spotify_id %>"
+               target="_blank"
+               rel="noopener"
+               title="Open in Spotify">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p style="color: var(--gray-muted); margin-top: 1rem;">No matching tracks found.</p>
+    <% end %>
+  </div>
+
+  <script>
+    // Stop any audio left over from a previous frame load
+    if (typeof stopCurrentAudio === 'function') stopCurrentAudio();
+    else if (window._previewAudio) { window._previewAudio.pause(); window._previewAudio = null; }
+  </script>
+</turbo-frame>

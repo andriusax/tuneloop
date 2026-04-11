@@ -574,7 +574,7 @@ main { min-height: calc(100vh - 60px); }
 .rec-track {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
   padding: 0.65rem 0.75rem;
   border-radius: var(--radius);
   transition: background 0.15s;
@@ -591,6 +591,22 @@ main { min-height: calc(100vh - 60px); }
   min-width: 0;
 }
 
+.rec-track__art {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rec-track__art--placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  flex-shrink: 0;
+}
+
 .rec-track__title {
   font-size: 0.9rem;
   font-weight: 600;
@@ -603,6 +619,62 @@ main { min-height: calc(100vh - 60px); }
 .rec-track__artist {
   font-size: 0.78rem;
   color: var(--gray-muted);
+}
+
+.rec-track__play {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-3);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: background var(--transition), transform 0.12s ease;
+}
+
+.rec-track__play:hover {
+  background: var(--green);
+  color: #000;
+  transform: scale(1.1);
+}
+
+.rec-track__play.playing {
+  background: var(--green);
+  color: #000;
+}
+
+.rec-track__play svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rec-track__open {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gray-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color var(--transition), transform 0.12s ease;
+  padding: 0;
+}
+
+.rec-track__open:hover {
+  color: #1DB954;
+  transform: scale(1.1);
+}
+
+.rec-track__open svg {
+  width: 18px;
+  height: 18px;
 }
 
 .loading-state {
@@ -618,6 +690,76 @@ main { min-height: calc(100vh - 60px); }
   margin-bottom: 0.5rem;
   letter-spacing: -0.01em;
 }
+
+/* ── Feature sliders ────────────────────────────────────────── */
+.feature-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-3);
+  border-radius: 2px;
+  outline: none;
+  margin: 0.6rem 0 0.5rem;
+  cursor: pointer;
+  display: block;
+}
+
+.feature-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(29,185,84,0.2);
+  transition: box-shadow 0.15s;
+}
+
+.feature-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(29,185,84,0.3);
+}
+
+.feature-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(29,185,84,0.2);
+}
+
+/* ── Get Similar actions bar ─────────────────────────────────── */
+.similar-actions {
+  margin-top: 1.5rem;
+}
+
+.btn-similar {
+  display: inline-flex;
+  align-items: center;
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.12s ease, box-shadow var(--transition);
+  box-shadow: 0 4px 16px rgba(29,185,84,0.3);
+}
+
+.btn-similar:hover {
+  background: var(--green-hover);
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(29,185,84,0.45);
+}
+
+.btn-similar:active { transform: scale(0.97); }
 
 .error-banner {
   background: rgba(220,60,60,0.08);

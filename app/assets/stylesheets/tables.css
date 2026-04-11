@@ -17,10 +17,70 @@
   border-bottom: 1px solid var(--border);
 }
 
+.tracks-table thead th.th-sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tracks-table thead th.th-sortable:hover { color: var(--white); }
+
+.tracks-table thead th.th-sortable::after {
+  content: " ↕";
+  opacity: 0.35;
+  font-size: 0.65rem;
+}
+
+.tracks-table thead th.sorted-asc::after  { content: " ↑"; opacity: 1; color: var(--green); }
+.tracks-table thead th.sorted-desc::after { content: " ↓"; opacity: 1; color: var(--green); }
+
 .tracks-table thead th.th-num {
   width: 44px;
+}
+
+.track-row__num--play {
+  position: relative;
   text-align: center;
 }
+
+.track-row__index {
+  display: block;
+}
+
+.track-row__play {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.track-row__play:hover { color: var(--green); transform: translate(-50%, -50%); }
+.track-row__play.playing { color: var(--green); }
+
+.track-row__play svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tracks-table tbody tr:hover .track-row__index { visibility: hidden; }
+.tracks-table tbody tr:hover .track-row__play   { display: flex; }
+.tracks-table tbody tr .track-row__play.playing { display: flex; }
+.tracks-table tbody tr .track-row__play.playing ~ .track-row__index,
+.tracks-table tbody tr:has(.track-row__play.playing) .track-row__index { visibility: hidden; }
 
 .tracks-table tbody tr {
   border-radius: var(--radius-sm);

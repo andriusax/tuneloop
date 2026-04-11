@@ -4,7 +4,7 @@ class SessionsController < ApplicationController
   SPOTIFY_AUTH_URL  = "https://accounts.spotify.com/authorize"
   SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
   SPOTIFY_API_URL   = "https://api.spotify.com/v1/me"
-  SCOPES = "user-read-private user-read-email playlist-read-private user-library-read"
+  SCOPES = "user-read-private user-read-email playlist-read-private user-library-read user-library-modify"
 
   def new
     redirect_to dashboard_path if current_user
@@ -89,9 +89,9 @@ class SessionsController < ApplicationController
 
     return nil unless response.success?
     JSON.parse(response.body)
-    rescue => e
-      Rails.logger.error("Token exchange failed: #{e.message}")
-      nil
+  rescue => e
+    Rails.logger.error("Token exchange failed: #{e.message}")
+    nil
   end
 
   def fetch_profile(access_token)

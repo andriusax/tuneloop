@@ -1,0 +1,8 @@
+[     526ms] EMEError: No supported keysystem was found.
+    at W.fatal (https://open.spotifycdn.com/cdn/build/web-player/vendor~web-player.95099262.js:1:15673)
+    at https://open.spotifycdn.com/cdn/build/web-player/vendor~web-player.95099262.js:1:47334
+[     666ms] PlaybackError: No supported keysystem was found.
+    at eW._handlePlayerInitError (https://open.spotifycdn.com/cdn/build/web-player/vendor~web-player.95099262.js:14:119050)
+[     679ms] PlaybackError: No supported keysystem was found.
+    at eW._handlePlayerInitError (https://open.spotifycdn.com/cdn/build/web-player/vendor~web-player.95099262.js:14:119050)
+[    1110ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://spclient.wg.spotify.com/color-lyrics/v2/track/3z1CsfRRtj69DPWrNkOPGW/image/https%3A%2F%2Fi.scdn.co%2Fimage%2Fab67616d0000b2734bb2479f2d0af303e70e3f6f?format=json&vocalRemoval=false&market=from_token:0

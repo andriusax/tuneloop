@@ -89,4 +89,54 @@ class TrackAnalysesController < ApplicationController
   def show
     @analysis = current_user.track_analyses.find(params[:id])
   end
+
+  # POST /track_analyses/save_track
+  def save_track
+    spotify_id = params[:spotify_id]
+    success = SpotifyService.new(current_user).save_track(spotify_id)
+    render json: { ok: success }, status: (success ? :ok : :unprocessable_entity)
+  rescue SpotifyService::ApiError
+    render json: { ok: false }, status: :unprocessable_entity
+  end
+
+  # GET /track_analyses/similar
+  def similar
+    features = Data.define(:tempo, :energy, :danceability, :valence, :acousticness, :instrumentalness, :speechiness, :liveness).new(
+      tempo:            params[:tempo].to_f,
+      energy:           params[:energy].to_f,
+      danceability:     params[:danceability].to_f,
+      valence:          params[:valence].to_f,
+      acousticness:     params[:acousticness].to_f,
+      instrumentalness: params[:instrumentalness].to_f,
+      speechiness:      params[:speechiness].to_f,
+      liveness:         params[:liveness].to_f
+    )
+    @similar_tracks = SpotifyTracksDataset.similar_to(features, limit: 10)
+
+    # Start Deezer preview fetches in background threads
+    preview_threads = @similar_tracks.map do |track|
+      [ track.spotify_id, Thread.new { DeezerService.preview_url(track_name: track.track_name, artist_name: track.artist_name) } ]
+    end
+
+    spotify_ids = @similar_tracks.map(&:spotify_id).compact
+    if spotify_ids.any?
+      spotify_tracks = SpotifyService.new(current_user).tracks(spotify_ids)
+      @artwork = spotify_tracks.each_with_object({}) do |t, h|
+        h[t["id"]] = t.dig("album", "images")&.last&.fetch("url", nil)
+      end
+    else
+      @artwork = {}
+    end
+
+    @previews = preview_threads.each_with_object({}) do |(id, thread), h|
+      h[id] = thread.value
+    end
+
+    saved_flags = SpotifyService.new(current_user).tracks_saved?(spotify_ids)
+    @saved = spotify_ids.each_with_index.each_with_object({}) { |(id, i), h| h[id] = saved_flags[i] }
+  rescue SpotifyService::ApiError
+    @artwork = {}
+    @previews = {}
+    @saved = {}
+  end
 end

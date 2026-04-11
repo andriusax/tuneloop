@@ -22,23 +22,40 @@
   </div>
 <% else %>
   <div class="tracks-section">
-    <table class="tracks-table">
+    <table class="tracks-table" data-controller="sort">
       <thead>
         <tr>
-          <th class="th-num">#</th>
+          <th class="th-num th-sortable" data-sort-target="header" data-sort-key="index" data-sort-type="number" data-action="click->sort#sort">#</th>
           <th></th>
-          <th>Title</th>
-          <th class="th-album">Album</th>
-          <th class="th-date">Added</th>
+          <th class="th-sortable" data-sort-target="header" data-sort-key="title" data-sort-type="string" data-action="click->sort#sort">Title</th>
+          <th class="th-album th-sortable" data-sort-target="header" data-sort-key="album" data-sort-type="string" data-action="click->sort#sort">Album</th>
+          <th class="th-date th-sortable" data-sort-target="header" data-sort-key="added" data-sort-type="date" data-action="click->sort#sort">Added</th>
           <th></th>
           <th></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody data-sort-target="body">
         <% @tracks.each_with_index do |item, i| %>
           <% track = item["track"] %>
-          <tr>
-            <td class="track-row__num"><%= i + 1 %></td>
+          <tr
+            data-index="<%= i + 1 %>"
+            data-title="<%= track["name"] %>"
+            data-album="<%= track.dig("album", "name") %>"
+            data-added="<%= item["added_at"] %>"
+          >
+            <td class="track-row__num track-row__num--play">
+              <span class="track-row__index"><%= i + 1 %></span>
+              <% spotify_preview = track["preview_url"] %>
+              <% if spotify_preview.present? %>
+                <button class="track-row__play" onclick="togglePreview(this, '<%= spotify_preview %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% else %>
+                <button class="track-row__play" onclick="fetchAndPlay(this, '<%= j track["name"] %>', '<%= j track["artists"]&.map { |a| a["name"] }&.join(", ") %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% end %>
+            </td>
             <td class="track-row__art">
               <% art = track.dig("album", "images", -1, "url") || track.dig("album", "images", 0, "url") %>
               <% if art %>
