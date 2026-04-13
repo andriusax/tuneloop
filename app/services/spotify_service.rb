@@ -63,6 +63,12 @@ class SpotifyService
     items
   end
 
+  def first_saved_tracks
+    response = @conn.get("me/tracks?limit=50")
+    raise_errors(response)
+    JSON.parse(response.body)["items"] || []
+  end
+
   private
 
   def fetch_track(id)

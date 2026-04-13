@@ -68,6 +68,23 @@ class TrackAnalysesController < ApplicationController
           loudness:         features["loudness"],
           analysed:         true
         )
+
+        # Save to dataset so future similarity searches include this track.
+        # find_or_create_by guards against duplicate analyses of the same track.
+        SpotifyTracksDataset.find_or_create_by(spotify_id: params[:spotify_track_id]) do |row|
+          row.track_name       = params[:track_name]
+          row.artist_name      = params[:artist_name]
+          row.album_name       = params[:album_name]
+          row.tempo            = features["tempo"]
+          row.energy           = features["energy"]
+          row.danceability     = features["danceability"]
+          row.valence          = features["valence"]
+          row.acousticness     = features["acousticness"]
+          row.instrumentalness = features["instrumentalness"]
+          row.speechiness      = features["speechiness"]
+          row.liveness         = features["liveness"]
+          row.loudness         = features["loudness"]
+        end
       else
         return redirect_to track_analysis_path(analysis),
           alert: "ReccoBeats could not analyse this track. Try again later."
@@ -111,7 +128,7 @@ class TrackAnalysesController < ApplicationController
       speechiness:      params[:speechiness].to_f,
       liveness:         params[:liveness].to_f
     )
-    @similar_tracks = SpotifyTracksDataset.similar_to(features, limit: 10)
+    @similar_tracks = SpotifyTracksDataset.similar_to(features, limit: 10, exclude_name: params[:exclude_name])
 
     # Start Deezer preview fetches in background threads
     preview_threads = @similar_tracks.map do |track|

@@ -98,3 +98,10 @@ window.saveTrack = function(btn, spotifyId) {
 
 // Stop playback on any Turbo navigation
 document.addEventListener("turbo:visit", stopCurrentAudio)
+
+// Scroll to similar results after they load
+document.addEventListener("turbo:frame-load", (e) => {
+  if (e.target.id === "similar-results" && e.target.children.length > 0) {
+    e.target.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+})

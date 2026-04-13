@@ -41,5 +41,7 @@ export default class extends Controller {
       h.classList.remove("sorted-asc", "sorted-desc")
     })
     th.classList.add(this.currentDir === "asc" ? "sorted-asc" : "sorted-desc")
+
+    this.dispatch("sorted")
   }
 }
