@@ -1,0 +1,41 @@
+<% content_for :title, "Mood" %>
+
+<div class="mood-page">
+  <% if @analysis %>
+    <div class="mood-source-track">
+      <% if @analysis.album_art_url.present? %>
+        <img src="<%= @analysis.album_art_url %>" alt="<%= @analysis.album_name %>" class="mood-source-track__art">
+      <% end %>
+      <div class="mood-source-track__info">
+        <span class="mood-source-track__label">Analysed vibe of</span>
+        <span class="mood-source-track__title"><%= @analysis.track_name %></span>
+        <span class="mood-source-track__artist"><%= @analysis.artist_name %></span>
+        <% if @analysis.mood %>
+          <span class="mood-badge mood-badge--<%= @analysis.mood %>"><%= @analysis.mood.capitalize %></span>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="mood-selector">
+    <h1 class="mood-selector__title">How would you like to feel?</h1>
+    <p class="mood-selector__subtitle">Pick a mood and we'll find a matching track from your library.</p>
+
+    <div class="mood-grid">
+      <% [
+        { key: "sad",       emoji: "😢", label: "Sad",       desc: "Melancholic & reflective" },
+        { key: "calm",      emoji: "😌", label: "Calm",       desc: "Peaceful & relaxed" },
+        { key: "romantic",  emoji: "💕", label: "Romantic",   desc: "Soft & emotional" },
+        { key: "neutral",   emoji: "😐", label: "Neutral",    desc: "Balanced & ambient" },
+        { key: "happy",     emoji: "😊", label: "Happy",      desc: "Upbeat & joyful" },
+        { key: "energetic", emoji: "⚡", label: "Energetic",  desc: "High energy & intense" },
+      ].each do |m| %>
+        <%= link_to mood_match_path(mood: m[:key]), class: "mood-btn mood-btn--#{m[:key]}" do %>
+          <span class="mood-btn__emoji"><%= m[:emoji] %></span>
+          <span class="mood-btn__label"><%= m[:label] %></span>
+          <span class="mood-btn__desc"><%= m[:desc] %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

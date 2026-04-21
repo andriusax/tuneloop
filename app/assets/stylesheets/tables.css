@@ -180,6 +180,29 @@
   color: #000;
 }
 
+/* ── Mood button (saved tracks table) ───────────────────────── */
+.btn-mood {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  border: 1px solid rgba(233,30,140,0.45) !important;
+  color: rgba(233,30,140,0.85) !important;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.btn-mood:hover {
+  background: rgba(233,30,140,0.12);
+  border-color: #E91E8C;
+  color: #E91E8C;
+}
+
 /* ── Pagination ────────────────────────────────────────────── */
 .pagination {
   display: flex;

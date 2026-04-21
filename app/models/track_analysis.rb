@@ -29,4 +29,18 @@ class TrackAnalysis < ApplicationRecord
     return nil if key_name.nil?
     [ key_name, mode_name ].compact.join(" ")
   end
+
+  MOOD_RULES = [
+    [ "sad",       ->(v, e) { v < 0.4 && e < 0.4 } ],
+    [ "energetic", ->(v, e) { e > 0.6 && v < 0.6 } ],
+    [ "happy",     ->(v, e) { v > 0.6 && e > 0.6 } ],
+    [ "calm",      ->(v, e) { v > 0.6 && e < 0.4 } ],
+    [ "romantic",  ->(v, e) { v > 0.5 && v < 0.8 && e < 0.5 } ],
+  ].freeze
+
+  def mood
+    return nil unless valence && energy
+    MOOD_RULES.each { |name, check| return name if check.call(valence, energy) }
+    "neutral"
+  end
 end

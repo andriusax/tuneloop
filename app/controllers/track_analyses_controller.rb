@@ -99,7 +99,12 @@ class TrackAnalysesController < ApplicationController
       analysis.update_column(:recommendations, recs.to_json)
     end
 
-    redirect_to track_analysis_path(analysis)
+    if params[:source] == "mood"
+      session[:mood_analysis_id] = analysis.id
+      redirect_to mood_select_path
+    else
+      redirect_to track_analysis_path(analysis)
+    end
   end
 
   # GET /track_analyses/:id
