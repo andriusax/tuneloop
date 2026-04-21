@@ -16,6 +16,10 @@ class MoodsController < ApplicationController
   def select
     @analysis = session[:mood_analysis_id] &&
                 current_user.track_analyses.find_by(id: session[:mood_analysis_id])
+    if @analysis
+      @source_preview_url = DeezerService.preview_url(track_name: @analysis.track_name, artist_name: @analysis.artist_name)
+      @source_preview_url ||= @analysis.preview_url
+    end
   end
 
   def match

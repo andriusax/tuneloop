@@ -182,11 +182,11 @@
 
 /* ── Mood button (saved tracks table) ───────────────────────── */
 .btn-mood {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  background: transparent !important;
-  border: 1px solid rgba(233,30,140,0.45) !important;
-  color: rgba(233,30,140,0.85) !important;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(233,30,140,0.45);
+  color: rgba(233,30,140,0.85);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.75rem;
