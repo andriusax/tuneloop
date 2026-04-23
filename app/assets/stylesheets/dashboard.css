@@ -1,12 +1,16 @@
-
 /* ── Dashboard ─────────────────────────────────────────────── */
 .dashboard {
-  padding: 2.5rem;
-  max-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
 }
 
 .profile-card {
   display: flex;
+  flex-direction: row;
+  overflow-wrap: break-word;
   align-items: center;
   gap: 2.5rem;
   background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-1) 100%);
@@ -58,12 +62,24 @@
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.8rem;
 }
 
 @media (max-width: 500px) {
-  .profile-card__avatar, .profile-card__avatar--placeholder {
-    flex-shrink: 1;
+  .profile-card {
+    flex-direction: column;
+  }
+
+  .profile-card__name {
+    line-height: 2;
+    margin-bottom: 0;
+  }
+
+}
+
+@media (min-width: 877px) {
+  .dashboard {
+    margin: 0 auto;
   }
 }
 

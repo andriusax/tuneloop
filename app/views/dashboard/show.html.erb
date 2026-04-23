@@ -11,10 +11,8 @@
         </svg>
       </div>
     <% end %>
-
     <div>
       <h1 class="profile-card__name"><%= current_user.display_name || "Spotify User" %></h1>
-      <p class="profile-card__email"><%= current_user.email %></p>
       <div class="profile-card__badges">
         <% if current_user.product.present? %>
           <span class="badge badge--<%= current_user.product == 'premium' ? 'premium' : 'free' %>">
@@ -26,26 +24,9 @@
         <% end %>
       </div>
     </div>
+
   </div>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-card__label">Followers</div>
-      <div class="stat-card__value"><%= number_with_delimiter(current_user.followers_count) %></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card__label">Account type</div>
-      <div class="stat-card__value stat-card__value--sm"><%= current_user.product&.capitalize || "—" %></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card__label">Country</div>
-      <div class="stat-card__value stat-card__value--sm"><%= current_user.country || "—" %></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card__label">Spotify ID</div>
-      <div class="stat-card__value stat-card__value--mono"><%= current_user.spotify_id %></div>
-    </div>
-  </div>
 
   <div class="quick-links">
     <a href="<%= playlists_path %>" class="quick-link">
