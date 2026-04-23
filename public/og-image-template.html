@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #0d0d0d;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+  }
+  .brand-name {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+  }
+  .tagline {
+    font-size: 1.35rem;
+    color: #aaa;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+  .pills {
+    display: flex;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .pill {
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    color: #ccc;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 9999px;
+  }
+  .pill.green {
+    background: #1DB95420;
+    border-color: #1DB954;
+    color: #1DB954;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: #1DB954;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="/icon.png" alt="TuneLoop">
+      <span class="brand-name">TuneLoop</span>
+    </div>
+    <p class="tagline">Analyse your Spotify tracks, discover music by mood,<br>and find songs that match your vibe.</p>
+    <div class="pills">
+      <span class="pill green"><span class="dot"></span>Mood Matching</span>
+      <span class="pill">Track Analysis</span>
+      <span class="pill">Similar Tracks</span>
+    </div>
+  </div>
+</body>
+</html>
