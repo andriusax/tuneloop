@@ -18,22 +18,35 @@ class SpotifyTracksDataset < ApplicationRecord
     valence          = analysis.valence.to_f
     acousticness     = analysis.acousticness.to_f
     instrumentalness = analysis.instrumentalness.to_f
+    speechiness      = analysis.speechiness.to_f
+    liveness         = analysis.liveness.to_f
 
     distance_sql = <<~SQL
       (
-        ((tempo / 200.0) - #{tempo_norm}) * ((tempo / 200.0) - #{tempo_norm}) +
+        (2.0 * ((tempo / 200.0) - #{tempo_norm})) * (2.0 * ((tempo / 200.0) - #{tempo_norm})) +
         (energy - #{energy}) * (energy - #{energy}) +
         (danceability - #{danceability}) * (danceability - #{danceability}) +
         (valence - #{valence}) * (valence - #{valence}) +
         (acousticness - #{acousticness}) * (acousticness - #{acousticness}) +
-        (instrumentalness - #{instrumentalness}) * (instrumentalness - #{instrumentalness})
+        (instrumentalness - #{instrumentalness}) * (instrumentalness - #{instrumentalness}) +
+        (speechiness - #{speechiness}) * (speechiness - #{speechiness}) +
+        (liveness - #{liveness}) * (liveness - #{liveness})
       )
     SQL
 
     scope = where.not(energy: nil).where.not(danceability: nil).where.not(valence: nil)
     scope = scope.where("LOWER(track_name) != ?", exclude_name.downcase) if exclude_name.present?
-    scope.select("*, (#{distance_sql}) AS distance")
-         .order("distance ASC")
-         .limit(limit)
+    tracks = scope.select("*, (#{distance_sql}) AS distance")
+                  .order("distance ASC")
+                  .limit(limit * 5)
+
+    seen = {}
+    tracks.each_with_object([]) do |t, uniq|
+      key = [ t.track_name.downcase, t.artist_name.downcase ]
+      next if seen[key]
+      seen[key] = true
+      uniq << t
+      break uniq if uniq.size == limit
+    end
   end
 end

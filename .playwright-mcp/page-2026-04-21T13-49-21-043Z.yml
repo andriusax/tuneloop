@@ -1,0 +1,11 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Please log in first.
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - img [ref=e5]
+      - heading "TuneLoop" [level=1] [ref=e7]
+      - paragraph [ref=e8]: Connect your Spotify account to explore your music library, playlists, and saved tracks.
+      - link "Continue with Spotify" [ref=e9] [cursor=pointer]:
+        - /url: /auth/spotify
+        - img [ref=e10]
+        - text: Continue with Spotify

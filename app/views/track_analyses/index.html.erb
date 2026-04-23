@@ -23,10 +23,10 @@
           <th></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="analysed-body">
         <% @analyses.each do |a| %>
           <tr>
-            <td class="track-row__art">
+            <td class="an-row__art">
               <% if a.album_art_url.present? %>
                 <img src="<%= a.album_art_url %>" alt="<%= a.album_name %>">
               <% end %>
@@ -39,7 +39,7 @@
             <td class="track-row__album"><%= a.loudness ? "%.1f dB" % a.loudness : "—" %></td>
             <td class="track-row__album"><%= a.energy ? "%.0f%%" % (a.energy * 100) : "—" %></td>
             <td>
-              <a href="<%= track_analysis_path(a) %>" class="track-row__link" style="opacity:1">
+              <a href="<%= track_analysis_path(a) %>" class="an-row__link" style="opacity:1">
                 <%= a.analysed? ? "View" : "Analyse" %> →
               </a>
             </td>

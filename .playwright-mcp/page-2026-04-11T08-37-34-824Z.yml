@@ -1,0 +1,126 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "TuneLoop" [ref=e3] [cursor=pointer]:
+      - /url: /dashboard
+      - img [ref=e4]
+      - text: TuneLoop
+    - generic [ref=e6]:
+      - link "Profile" [ref=e7] [cursor=pointer]:
+        - /url: /dashboard
+      - link "Playlists" [ref=e8] [cursor=pointer]:
+        - /url: /playlists
+      - link "Saved Tracks" [ref=e9] [cursor=pointer]:
+        - /url: /tracks
+      - link "Analysed" [ref=e10] [cursor=pointer]:
+        - /url: /track_analyses
+      - button "Log out" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - img "Read Round City EP" [ref=e15]
+      - generic [ref=e16]:
+        - paragraph [ref=e17]: Audio Analysis · ReccoBeats
+        - heading "Celestial City" [level=1] [ref=e18]
+        - paragraph [ref=e19]: DJ Plead, rRoxymore · Read Round City EP
+        - text: Analysed
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: Tempo
+            - generic [ref=e25]: "128"
+            - slider [ref=e26] [cursor=pointer]: "128"
+            - generic [ref=e27]: Beats per minute
+          - generic [ref=e28]:
+            - generic [ref=e29]: Loudness
+            - generic [ref=e30]: "-15.5 dB"
+            - generic [ref=e33]: Average amplitude · range −60 to 0 dB
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - generic [ref=e36]: Energy
+            - generic [ref=e37]: 58%
+            - slider [ref=e38] [cursor=pointer]: "0.58"
+            - generic [ref=e39]: Intensity and liveliness — high = powerful, fast, loud
+          - generic [ref=e40]:
+            - generic [ref=e41]: Danceability
+            - generic [ref=e42]: 70%
+            - slider [ref=e43] [cursor=pointer]: "0.7"
+            - generic [ref=e44]: How suitable for dancing based on rhythm, tempo and beat strength
+          - generic [ref=e45]:
+            - generic [ref=e46]: Valence
+            - generic [ref=e47]: 30%
+            - slider [ref=e48] [cursor=pointer]: "0.3"
+            - generic [ref=e49]: Emotional positivity — high = happy/euphoric, low = sad/angry
+          - generic [ref=e50]:
+            - generic [ref=e51]: Acousticness
+            - generic [ref=e52]: 12%
+            - slider [ref=e53] [cursor=pointer]: "0.12"
+            - generic [ref=e54]: Confidence the track is acoustic rather than electronic
+          - generic [ref=e55]:
+            - generic [ref=e56]: Instrumentalness
+            - generic [ref=e57]: 87%
+            - slider [ref=e58] [cursor=pointer]: "0.87"
+            - generic [ref=e59]: Likelihood of containing no vocals — above 0.5 = probably instrumental
+          - generic [ref=e60]:
+            - generic [ref=e61]: Speechiness
+            - generic [ref=e62]: 6%
+            - slider [ref=e63] [cursor=pointer]: "0.06"
+            - generic [ref=e64]: Presence of spoken words — above 0.66 = mostly speech (podcast, rap)
+          - generic [ref=e65]:
+            - generic [ref=e66]: Liveness
+            - generic [ref=e67]: 11%
+            - slider [ref=e68] [cursor=pointer]: "0.11"
+            - generic [ref=e69]: Probability of a live audience being present — above 0.8 = very likely live
+        - button "Get Similar" [ref=e71] [cursor=pointer]
+      - generic [ref=e73]:
+        - heading "Matching Tracks" [level=2] [ref=e74]
+        - list [ref=e75]:
+          - listitem [ref=e76]:
+            - img "We Are Phuture" [ref=e77]
+            - generic [ref=e78]:
+              - generic [ref=e79]: Slam
+              - generic [ref=e80]: Phuture
+          - listitem [ref=e81]:
+            - img "We Are Phuture" [ref=e82]
+            - generic [ref=e83]:
+              - generic [ref=e84]: Slam
+              - generic [ref=e85]: Phuture
+          - listitem [ref=e86]:
+            - img "Blurred" [ref=e87]
+            - generic [ref=e88]:
+              - generic [ref=e89]: Blurred - Bonobo Remix
+              - generic [ref=e90]: Kiasmos
+          - listitem [ref=e91]:
+            - img "Alive" [ref=e92]
+            - generic [ref=e93]:
+              - generic [ref=e94]: Alive
+              - generic [ref=e95]: Dustycloud
+          - listitem [ref=e96]:
+            - img "Endemic (Compiled by Durs)" [ref=e97]
+            - generic [ref=e98]:
+              - generic [ref=e99]: Touché
+              - generic [ref=e100]: Synergetic Emotion
+          - listitem [ref=e101]:
+            - img "Flocon de neige" [ref=e102]
+            - generic [ref=e103]:
+              - generic [ref=e104]: Elea
+              - generic [ref=e105]: Worakls
+          - listitem [ref=e106]:
+            - img "Vallut Bass" [ref=e107]
+            - generic [ref=e108]:
+              - generic [ref=e109]: Vallut Bass
+              - generic [ref=e110]: AKA AKA
+          - listitem [ref=e111]:
+            - img "Vallut Bass" [ref=e112]
+            - generic [ref=e113]:
+              - generic [ref=e114]: Vallut Bass
+              - generic [ref=e115]: AKA AKA
+          - listitem [ref=e116]:
+            - img "No Traffic in LA" [ref=e117]
+            - generic [ref=e118]:
+              - generic [ref=e119]: Finally Out
+              - generic [ref=e120]: Sarah, the Illstrumentalist
+          - listitem [ref=e121]:
+            - img "Grava 4" [ref=e122]
+            - generic [ref=e123]:
+              - generic [ref=e124]: Drexcyen R.E.S.T. Principle
+              - generic [ref=e125]: Drexciya

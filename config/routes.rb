@@ -8,9 +8,16 @@ Rails.application.routes.draw do
 
   get "/dashboard",    to: "dashboard#show",      as: :dashboard
   get "/playlists",    to: "playlists#index",     as: :playlists
-  get "/tracks", to: "tracks#index",  as: :tracks
+  get  "/tracks",         to: "tracks#index",   as: :tracks
+  get  "/tracks/preview", to: "tracks#preview"
+  post "/tracks/sync",    to: "tracks#sync",    as: :sync_tracks
 
-  resources :track_analyses, only: [:index, :create, :show]
+  get  "/mood",       to: "moods#select", as: :mood_select
+  get  "/mood/match", to: "moods#match",  as: :mood_match
+
+  get  "/track_analyses/similar",    to: "track_analyses#similar",    as: :similar_track_analyses
+  post "/track_analyses/save_track", to: "track_analyses#save_track", as: :save_track_track_analyses
+  resources :track_analyses, only: [ :index, :create, :show ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

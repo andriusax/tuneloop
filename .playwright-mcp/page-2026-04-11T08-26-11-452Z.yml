@@ -1,0 +1,210 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "TuneLoop" [ref=e3] [cursor=pointer]:
+      - /url: /dashboard
+      - img [ref=e4]
+      - text: TuneLoop
+    - generic [ref=e6]:
+      - link "Profile" [ref=e7] [cursor=pointer]:
+        - /url: /dashboard
+      - link "Playlists" [ref=e8] [cursor=pointer]:
+        - /url: /playlists
+      - link "Saved Tracks" [ref=e9] [cursor=pointer]:
+        - /url: /tracks
+      - link "Analysed" [ref=e10] [cursor=pointer]:
+        - /url: /track_analyses
+      - button "Log out" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - heading "Analysed Tracks" [level=1] [ref=e15]
+      - paragraph [ref=e16]: 15 tracks analysed
+    - table [ref=e18]:
+      - rowgroup [ref=e19]:
+        - row "Track Tempo Loudness Energy" [ref=e20]:
+          - columnheader [ref=e21]
+          - columnheader "Track" [ref=e22]
+          - columnheader "Tempo" [ref=e23]
+          - columnheader "Loudness" [ref=e24]
+          - columnheader "Energy" [ref=e25]
+          - columnheader [ref=e26]
+      - rowgroup [ref=e27]:
+        - row "Read Round City EP Celestial City DJ Plead, rRoxymore 128 BPM -15.5 dB 58% View →" [ref=e28]:
+          - cell "Read Round City EP" [ref=e29]:
+            - img "Read Round City EP" [ref=e30]
+          - cell "Celestial City DJ Plead, rRoxymore" [ref=e31]:
+            - generic [ref=e32]: Celestial City
+            - generic [ref=e33]: DJ Plead, rRoxymore
+          - cell "128 BPM" [ref=e34]
+          - cell "-15.5 dB" [ref=e35]
+          - cell "58%" [ref=e36]
+          - cell "View →" [ref=e37]:
+            - link "View →" [ref=e38] [cursor=pointer]:
+              - /url: /track_analyses/15
+        - row "Basspunk Air on a G String Bassvictim 126 BPM -7.7 dB 68% View →" [ref=e39]:
+          - cell "Basspunk" [ref=e40]:
+            - img "Basspunk" [ref=e41]
+          - cell "Air on a G String Bassvictim" [ref=e42]:
+            - generic [ref=e43]: Air on a G String
+            - generic [ref=e44]: Bassvictim
+          - cell "126 BPM" [ref=e45]
+          - cell "-7.7 dB" [ref=e46]
+          - cell "68%" [ref=e47]
+          - cell "View →" [ref=e48]:
+            - link "View →" [ref=e49] [cursor=pointer]:
+              - /url: /track_analyses/14
+        - row "Tranzkript 1 Guardians Actress 128 BPM -19.8 dB 18% View →" [ref=e50]:
+          - cell "Tranzkript 1" [ref=e51]:
+            - img "Tranzkript 1" [ref=e52]
+          - cell "Guardians Actress" [ref=e53]:
+            - generic [ref=e54]: Guardians
+            - generic [ref=e55]: Actress
+          - cell "128 BPM" [ref=e56]
+          - cell "-19.8 dB" [ref=e57]
+          - cell "18%" [ref=e58]
+          - cell "View →" [ref=e59]:
+            - link "View →" [ref=e60] [cursor=pointer]:
+              - /url: /track_analyses/13
+        - row "Jesse Mcbride Presents \"the Next Generation\" Life's a Drag Jesse Mcbride 130 BPM -13.9 dB 37% View →" [ref=e61]:
+          - cell "Jesse Mcbride Presents \"the Next Generation\"" [ref=e62]:
+            - img "Jesse Mcbride Presents \"the Next Generation\"" [ref=e63]
+          - cell "Life's a Drag Jesse Mcbride" [ref=e64]:
+            - generic [ref=e65]: Life's a Drag
+            - generic [ref=e66]: Jesse Mcbride
+          - cell "130 BPM" [ref=e67]
+          - cell "-13.9 dB" [ref=e68]
+          - cell "37%" [ref=e69]
+          - cell "View →" [ref=e70]:
+            - link "View →" [ref=e71] [cursor=pointer]:
+              - /url: /track_analyses/12
+        - row "Coltrane Time Shifting Down John Coltrane 127 BPM -11.7 dB 22% View →" [ref=e72]:
+          - cell "Coltrane Time" [ref=e73]:
+            - img "Coltrane Time" [ref=e74]
+          - cell "Shifting Down John Coltrane" [ref=e75]:
+            - generic [ref=e76]: Shifting Down
+            - generic [ref=e77]: John Coltrane
+          - cell "127 BPM" [ref=e78]
+          - cell "-11.7 dB" [ref=e79]
+          - cell "22%" [ref=e80]
+          - cell "View →" [ref=e81]:
+            - link "View →" [ref=e82] [cursor=pointer]:
+              - /url: /track_analyses/11
+        - row "Blessed Virgin Mary's Face-to-Face Encounter with the Divine Bullshit A Gde Kruzhechka? Nu I Skazechka! Morgan Freeman 115 BPM -9.4 dB 73% View →" [ref=e83]:
+          - cell "Blessed Virgin Mary's Face-to-Face Encounter with the Divine Bullshit" [ref=e84]:
+            - img "Blessed Virgin Mary's Face-to-Face Encounter with the Divine Bullshit" [ref=e85]
+          - cell "A Gde Kruzhechka? Nu I Skazechka! Morgan Freeman" [ref=e86]:
+            - generic [ref=e87]: A Gde Kruzhechka? Nu I Skazechka!
+            - generic [ref=e88]: Morgan Freeman
+          - cell "115 BPM" [ref=e89]
+          - cell "-9.4 dB" [ref=e90]
+          - cell "73%" [ref=e91]
+          - cell "View →" [ref=e92]:
+            - link "View →" [ref=e93] [cursor=pointer]:
+              - /url: /track_analyses/10
+        - row "Os Afro-Sambas Tempo de Amor (Samba do Veloso) Baden Powell, Quarteto Em Cy 130 BPM -13.6 dB 42% View →" [ref=e94]:
+          - cell "Os Afro-Sambas" [ref=e95]:
+            - img "Os Afro-Sambas" [ref=e96]
+          - cell "Tempo de Amor (Samba do Veloso) Baden Powell, Quarteto Em Cy" [ref=e97]:
+            - generic [ref=e98]: Tempo de Amor (Samba do Veloso)
+            - generic [ref=e99]: Baden Powell, Quarteto Em Cy
+          - cell "130 BPM" [ref=e100]
+          - cell "-13.6 dB" [ref=e101]
+          - cell "42%" [ref=e102]
+          - cell "View →" [ref=e103]:
+            - link "View →" [ref=e104] [cursor=pointer]:
+              - /url: /track_analyses/9
+        - row "Seven Reorganisations Seven Reorganisations II Beatrice Dillon, Explore Ensemble — — — Analyse →" [ref=e105]:
+          - cell "Seven Reorganisations" [ref=e106]:
+            - img "Seven Reorganisations" [ref=e107]
+          - cell "Seven Reorganisations II Beatrice Dillon, Explore Ensemble" [ref=e108]:
+            - generic [ref=e109]: Seven Reorganisations II
+            - generic [ref=e110]: Beatrice Dillon, Explore Ensemble
+          - cell "—" [ref=e111]
+          - cell "—" [ref=e112]
+          - cell "—" [ref=e113]
+          - cell "Analyse →" [ref=e114]:
+            - link "Analyse →" [ref=e115] [cursor=pointer]:
+              - /url: /track_analyses/8
+        - row "A New Way To Pay Old Debts Too Late To Fly Bill Orcutt — — — Analyse →" [ref=e116]:
+          - cell "A New Way To Pay Old Debts" [ref=e117]:
+            - img "A New Way To Pay Old Debts" [ref=e118]
+          - cell "Too Late To Fly Bill Orcutt" [ref=e119]:
+            - generic [ref=e120]: Too Late To Fly
+            - generic [ref=e121]: Bill Orcutt
+          - cell "—" [ref=e122]
+          - cell "—" [ref=e123]
+          - cell "—" [ref=e124]
+          - cell "Analyse →" [ref=e125]:
+            - link "Analyse →" [ref=e126] [cursor=pointer]:
+              - /url: /track_analyses/7
+        - row "caroline Good morning (red) caroline 114 BPM -16.0 dB 15% View →" [ref=e127]:
+          - cell "caroline" [ref=e128]:
+            - img "caroline" [ref=e129]
+          - cell "Good morning (red) caroline" [ref=e130]:
+            - generic [ref=e131]: Good morning (red)
+            - generic [ref=e132]: caroline
+          - cell "114 BPM" [ref=e133]
+          - cell "-16.0 dB" [ref=e134]
+          - cell "15%" [ref=e135]
+          - cell "View →" [ref=e136]:
+            - link "View →" [ref=e137] [cursor=pointer]:
+              - /url: /track_analyses/6
+        - row "Zoo Weather Purple and Stripes Tera Melos 128 BPM -5.7 dB 86% View →" [ref=e138]:
+          - cell "Zoo Weather" [ref=e139]:
+            - img "Zoo Weather" [ref=e140]
+          - cell "Purple and Stripes Tera Melos" [ref=e141]:
+            - generic [ref=e142]: Purple and Stripes
+            - generic [ref=e143]: Tera Melos
+          - cell "128 BPM" [ref=e144]
+          - cell "-5.7 dB" [ref=e145]
+          - cell "86%" [ref=e146]
+          - cell "View →" [ref=e147]:
+            - link "View →" [ref=e148] [cursor=pointer]:
+              - /url: /track_analyses/5
+        - row "Cherry Blue Cherry Blue Oneohtrix Point Never 132 BPM -16.2 dB 27% View →" [ref=e149]:
+          - cell "Cherry Blue" [ref=e150]:
+            - img "Cherry Blue" [ref=e151]
+          - cell "Cherry Blue Oneohtrix Point Never" [ref=e152]:
+            - generic [ref=e153]: Cherry Blue
+            - generic [ref=e154]: Oneohtrix Point Never
+          - cell "132 BPM" [ref=e155]
+          - cell "-16.2 dB" [ref=e156]
+          - cell "27%" [ref=e157]
+          - cell "View →" [ref=e158]:
+            - link "View →" [ref=e159] [cursor=pointer]:
+              - /url: /track_analyses/4
+        - row "No. 1 Popnummer Laura Toxvaerd 118 BPM -9.0 dB 37% View →" [ref=e160]:
+          - cell "No. 1" [ref=e161]:
+            - img "No. 1" [ref=e162]
+          - cell "Popnummer Laura Toxvaerd" [ref=e163]:
+            - generic [ref=e164]: Popnummer
+            - generic [ref=e165]: Laura Toxvaerd
+          - cell "118 BPM" [ref=e166]
+          - cell "-9.0 dB" [ref=e167]
+          - cell "37%" [ref=e168]
+          - cell "View →" [ref=e169]:
+            - link "View →" [ref=e170] [cursor=pointer]:
+              - /url: /track_analyses/3
+        - row "Endangered Blood Uri Bird Jim Black, Trevor Dunn, Oscar Noriega, Chris Speed — — — Analyse →" [ref=e171]:
+          - cell "Endangered Blood" [ref=e172]:
+            - img "Endangered Blood" [ref=e173]
+          - cell "Uri Bird Jim Black, Trevor Dunn, Oscar Noriega, Chris Speed" [ref=e174]:
+            - generic [ref=e175]: Uri Bird
+            - generic [ref=e176]: Jim Black, Trevor Dunn, Oscar Noriega, Chris Speed
+          - cell "—" [ref=e177]
+          - cell "—" [ref=e178]
+          - cell "—" [ref=e179]
+          - cell "Analyse →" [ref=e180]:
+            - link "Analyse →" [ref=e181] [cursor=pointer]:
+              - /url: /track_analyses/2
+        - row "Drukqs Father Aphex Twin 128 BPM -24.1 dB 6% View →" [ref=e182]:
+          - cell "Drukqs" [ref=e183]:
+            - img "Drukqs" [ref=e184]
+          - cell "Father Aphex Twin" [ref=e185]:
+            - generic [ref=e186]: Father
+            - generic [ref=e187]: Aphex Twin
+          - cell "128 BPM" [ref=e188]
+          - cell "-24.1 dB" [ref=e189]
+          - cell "6%" [ref=e190]
+          - cell "View →" [ref=e191]:
+            - link "View →" [ref=e192] [cursor=pointer]:
+              - /url: /track_analyses/1

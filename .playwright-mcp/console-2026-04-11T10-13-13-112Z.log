@@ -1,0 +1,15 @@
+[     242ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[   82019ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[   90307ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[   92263ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=c96f13957d48d0be79fea8f44d9fceef' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[   92264ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=c96f13957d48d0be79fea8f44d9fceef:0
+[   92279ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[   92279ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[   92656ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[   94545ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  103605ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  107221ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7

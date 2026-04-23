@@ -1,0 +1,161 @@
+
+/* ── Login page ────────────────────────────────────────────── */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(29,185,84,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(29,185,84,0.06) 0%, transparent 50%),
+    var(--black);
+}
+
+.login-page__logo {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 32px rgba(29,185,84,0.4));
+}
+
+.login-page__title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #fff 60%, rgba(255,255,255,0.65));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.9rem;
+}
+
+.login-page__subtitle {
+  color: var(--gray);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 2.75rem;
+  max-width: 340px;
+  font-weight: 700;
+}
+
+.btn-spotify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 17px 44px;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background var(--transition), transform 0.12s ease, box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(29,185,84,0.35);
+  cursor: pointer;
+}
+
+.btn-spotify:hover {
+  background: var(--green-hover);
+  transform: scale(1.04);
+  box-shadow: 0 6px 28px rgba(29,185,84,0.5);
+}
+
+.btn-spotify:active { transform: scale(0.97); }
+
+.btn-spotify svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* Features page */
+.features-page {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+  gap: 1rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(29,185,84,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(29,185,84,0.06) 0%, transparent 50%),
+    var(--black);
+}
+
+.feat-card {
+  min-height: 60vh;
+  width: 33%;
+  align-content: center;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.feat-card:hover { border-color: var(--surface-4); background: var(--surface-2); }
+
+.feat-card__label {
+  color: var(--gray-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.feat-card__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.feat-card__value--sm {
+  font-size: 1.15rem;
+  padding-top: 4px;
+  line-height: 1.3;
+}
+
+.feat-card__value--mono {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--gray-muted);
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', monospace;
+  padding-top: 6px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+
+/* Responsive landing page */
+
+@media (max-width: 768px) {
+  .login-page__title {
+    font-size: 1.5rem;
+  }
+
+  .login-page__subtitle{
+    font-size: 0.8rem;
+  }
+
+  .features-page {
+    flex-direction: column;
+  }
+
+  .feat-card {
+  height: fit-content;
+  width: 90%;
+  align-content: center;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.6rem;
+  transition: border-color var(--transition), background var(--transition);
+  }
+}
