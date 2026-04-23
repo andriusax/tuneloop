@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "TuneLoop" [ref=e3] [cursor=pointer]:
+      - /url: /dashboard
+      - img [ref=e4]
+      - text: TuneLoop
+    - generic [ref=e6]:
+      - link "Profile" [ref=e7] [cursor=pointer]:
+        - /url: /dashboard
+      - link "Playlists" [ref=e8] [cursor=pointer]:
+        - /url: /playlists
+      - link "Saved Tracks" [ref=e9] [cursor=pointer]:
+        - /url: /tracks
+      - link "Analysed" [ref=e10] [cursor=pointer]:
+        - /url: /track_analyses
+      - button "Log out" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - heading "Saved Tracks" [level=1] [ref=e15]
+    - generic [ref=e16]:
+      - paragraph [ref=e17]: Building your track list…
+      - paragraph [ref=e18]: We're checking which of your saved tracks have audio available. This only happens once — refresh in a moment.

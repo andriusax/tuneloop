@@ -1,0 +1,11 @@
+- generic [active] [ref=e183]:
+  - generic [ref=e184]: You have been logged out.
+  - main [ref=e185]:
+    - generic [ref=e186]:
+      - img [ref=e187]
+      - heading "TuneLoop" [level=1] [ref=e189]
+      - paragraph [ref=e190]: Connect your Spotify account to explore your music library, playlists, and saved tracks.
+      - link "Continue with Spotify" [ref=e191] [cursor=pointer]:
+        - /url: /auth/spotify
+        - img [ref=e192]
+        - text: Continue with Spotify

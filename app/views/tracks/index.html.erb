@@ -2,43 +2,70 @@
 
 <div class="page-header">
   <h1 class="page-header__title">Saved Tracks</h1>
-  <% unless @error || @loading %>
-    <p class="page-header__subtitle"><%= @tracks.size %> track<%= @tracks.size == 1 ? "" : "s" %></p>
+  <% unless @error %>
+    <p class="page-header__subtitle">
+      <%= @tracks.size %> track<%= @tracks.size == 1 ? "" : "s" %><%= " (loading more…)" if @loading_more %>
+    </p>
+  <% end %>
+  <%= button_to sync_tracks_path, method: :post, class: "btn-sync", title: "Sync from Spotify" do %>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    Sync
   <% end %>
 </div>
 
 <% if @error %>
   <div class="error-banner">Could not load saved tracks: <%= @error %></div>
-<% elsif @loading %>
-  <div class="loading-state">
-    <p class="loading-state__title">Building your track list…</p>
-    <p>We're checking which of your saved tracks have audio available. This only happens once — refresh in a moment.</p>
-    <meta http-equiv="refresh" content="8">
-  </div>
 <% elsif @tracks.empty? %>
   <div class="empty-state">
     <p class="empty-state__title">No saved tracks</p>
     <p>Songs you like on Spotify will appear here.</p>
   </div>
 <% else %>
-  <div class="tracks-section">
+  <% if @loading_more %>
+    <div class="loading-more-banner">
+      <span class="loading-more-banner__dot"></span>
+      Loading your full library in the background…
+    </div>
+    <meta http-equiv="refresh" content="6">
+  <% end %>
+
+  <div class="tracks-section"
+       data-controller="sort pagination"
+       data-action="sort:sorted->pagination#reset">
     <table class="tracks-table">
       <thead>
         <tr>
-          <th class="th-num">#</th>
+          <th class="th-num th-sortable" data-sort-target="header" data-sort-key="index" data-sort-type="number" data-action="click->sort#sort">#</th>
           <th></th>
-          <th>Title</th>
-          <th class="th-album">Album</th>
-          <th class="th-date">Added</th>
+          <th class="th-sortable" data-sort-target="header" data-sort-key="title" data-sort-type="string" data-action="click->sort#sort">Title</th>
+          <th class="th-album th-sortable" data-sort-target="header" data-sort-key="album" data-sort-type="string" data-action="click->sort#sort">Album</th>
+          <th class="th-date th-sortable" data-sort-target="header" data-sort-key="added" data-sort-type="date" data-action="click->sort#sort">Added</th>
           <th></th>
           <th></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody data-sort-target="body" data-pagination-target="body">
         <% @tracks.each_with_index do |item, i| %>
           <% track = item["track"] %>
-          <tr>
-            <td class="track-row__num"><%= i + 1 %></td>
+          <tr
+            data-index="<%= i + 1 %>"
+            data-title="<%= track["name"] %>"
+            data-album="<%= track.dig("album", "name") %>"
+            data-added="<%= item["added_at"] %>"
+          >
+            <td class="track-row__num track-row__num--play">
+              <span class="track-row__index"><%= i + 1 %></span>
+              <% spotify_preview = track["preview_url"] %>
+              <% if spotify_preview.present? %>
+                <button class="track-row__play" onclick="togglePreview(this, '<%= spotify_preview %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% else %>
+                <button class="track-row__play" onclick="fetchAndPlay(this, '<%= j track["name"] %>', '<%= j track["artists"]&.map { |a| a["name"] }&.join(", ") %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% end %>
+            </td>
             <td class="track-row__art">
               <% art = track.dig("album", "images", -1, "url") || track.dig("album", "images", 0, "url") %>
               <% if art %>
@@ -77,5 +104,11 @@
         <% end %>
       </tbody>
     </table>
+
+    <div class="pagination">
+      <button class="pagination__btn" data-pagination-target="prev" data-action="click->pagination#prev">← Prev</button>
+      <span class="pagination__info" data-pagination-target="info"></span>
+      <button class="pagination__btn" data-pagination-target="next" data-action="click->pagination#next">Next →</button>
+    </div>
   </div>
 <% end %>

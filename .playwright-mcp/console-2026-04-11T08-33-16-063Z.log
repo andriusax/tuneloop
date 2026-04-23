@@ -1,0 +1,3 @@
+[      32ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://127.0.0.1:3000/assets/navbar:0
+[      32ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://127.0.0.1:3000/assets/tables:0
+[      38ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7

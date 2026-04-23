@@ -27,6 +27,6 @@ class TrackAnalysis < ApplicationRecord
 
   def musical_key
     return nil if key_name.nil?
-    [key_name, mode_name].compact.join(" ")
+    [ key_name, mode_name ].compact.join(" ")
   end
 end
