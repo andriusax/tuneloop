@@ -17,10 +17,11 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 2.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
+  min-width: 40vw;
 }
 
 .profile-card::before {
@@ -65,7 +66,7 @@
   margin-bottom: 0.8rem;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .profile-card {
     flex-direction: column;
   }
@@ -163,6 +164,19 @@
 }
 
 /* Quick links */
+.links-card {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+  align-items: center;
+  gap: 2.5rem;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+  min-width: 40vw;
+}
 .quick-links {
   display: flex;
   gap: 1rem;
