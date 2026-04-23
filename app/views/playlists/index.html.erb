@@ -30,9 +30,9 @@
         <% end %>
         <div class="playlist-card__name"><%= playlist["name"] %></div>
         <div class="playlist-card__meta">
-          <%= playlist.dig("tracks", "total") %> tracks
+          <%= playlist.dig("tracks", "total") %>
           <% if playlist.dig("owner", "display_name").present? %>
-            · by <%= playlist.dig("owner", "display_name") %>
+            by <%= playlist.dig("owner", "display_name") %>
           <% end %>
         </div>
       </div>

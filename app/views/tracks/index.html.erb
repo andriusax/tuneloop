@@ -30,19 +30,16 @@
   <% end %>
 
   <div class="tracks-section"
-       data-controller="sort pagination"
-       data-action="sort:sorted->pagination#reset">
+      data-controller="sort pagination"
+      data-action="sort:sorted->pagination#reset">
     <table class="tracks-table">
       <thead>
         <tr>
-          <th class="th-num th-sortable" data-sort-target="header" data-sort-key="index" data-sort-type="number" data-action="click->sort#sort">#</th>
+          <th class="space"></th>
           <th></th>
           <th class="th-sortable" data-sort-target="header" data-sort-key="title" data-sort-type="string" data-action="click->sort#sort">Title</th>
           <th class="th-album th-sortable" data-sort-target="header" data-sort-key="album" data-sort-type="string" data-action="click->sort#sort">Album</th>
-          <th class="th-date th-sortable" data-sort-target="header" data-sort-key="added" data-sort-type="date" data-action="click->sort#sort">Added</th>
-          <th></th>
-          <th></th>
-          <th></th>
+          <th class="space"></th><th class="space"></th><th class="space"></th>
         </tr>
       </thead>
       <tbody data-sort-target="body" data-pagination-target="body">
@@ -52,7 +49,6 @@
             data-index="<%= i + 1 %>"
             data-title="<%= track["name"] %>"
             data-album="<%= track.dig("album", "name") %>"
-            data-added="<%= item["added_at"] %>"
           >
             <td class="track-row__num track-row__num--play">
               <span class="track-row__index"><%= i + 1 %></span>
@@ -78,12 +74,6 @@
               <span class="track-row__artist"><%= track["artists"]&.map { |a| a["name"] }&.join(", ") %></span>
             </td>
             <td class="track-row__album"><%= track.dig("album", "name") %></td>
-            <td class="track-row__date">
-              <% added = item["added_at"] %>
-              <% if added %>
-                <%= Date.parse(added).strftime("%b %-d, %Y") rescue added %>
-              <% end %>
-            </td>
             <td>
               <% url = track.dig("external_urls", "spotify") %>
               <% if url %>
@@ -98,7 +88,8 @@
                 <%= f.hidden_field :album_name,       value: track.dig("album", "name") %>
                 <%= f.hidden_field :album_art_url,    value: track.dig("album", "images", 0, "url") %>
                 <%= f.hidden_field :preview_url,      value: track["preview_url"] %>
-                <%= f.submit "Analyse", class: "btn-analyse" %>
+                <%= f.hidden_field :source,           value: "mood" %>
+                <button type="submit" class="btn-mood">Mood</button>
               <% end %>
             </td>
             <td>
@@ -109,10 +100,10 @@
                 <%= f.hidden_field :album_name,       value: track.dig("album", "name") %>
                 <%= f.hidden_field :album_art_url,    value: track.dig("album", "images", 0, "url") %>
                 <%= f.hidden_field :preview_url,      value: track["preview_url"] %>
-                <%= f.hidden_field :source,           value: "mood" %>
-                <button type="submit" class="btn-mood">Mood</button>
+                <%= f.submit "Analyse", class: "btn-analyse" %>
               <% end %>
             </td>
+
           </tr>
         <% end %>
       </tbody>
