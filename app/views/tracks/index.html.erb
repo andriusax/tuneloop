@@ -30,8 +30,8 @@
   <% end %>
 
   <div class="tracks-section"
-       data-controller="sort pagination"
-       data-action="sort:sorted->pagination#reset">
+      data-controller="sort pagination"
+      data-action="sort:sorted->pagination#reset">
     <table class="tracks-table">
       <thead>
         <tr>
@@ -98,7 +98,8 @@
                 <%= f.hidden_field :album_name,       value: track.dig("album", "name") %>
                 <%= f.hidden_field :album_art_url,    value: track.dig("album", "images", 0, "url") %>
                 <%= f.hidden_field :preview_url,      value: track["preview_url"] %>
-                <%= f.submit "Analyse", class: "btn-analyse" %>
+                <%= f.hidden_field :source,           value: "mood" %>
+                <button type="submit" class="btn-mood">Mood</button>
               <% end %>
             </td>
             <td>
@@ -109,8 +110,7 @@
                 <%= f.hidden_field :album_name,       value: track.dig("album", "name") %>
                 <%= f.hidden_field :album_art_url,    value: track.dig("album", "images", 0, "url") %>
                 <%= f.hidden_field :preview_url,      value: track["preview_url"] %>
-                <%= f.hidden_field :source,           value: "mood" %>
-                <button type="submit" class="btn-mood">Mood</button>
+                <%= f.submit "Analyse", class: "btn-analyse" %>
               <% end %>
             </td>
           </tr>
