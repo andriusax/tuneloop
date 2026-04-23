@@ -18,31 +18,55 @@ function stopCurrentAudio() {
   }
 }
 
-window.togglePreview = function(btn, url) {
+let _progressRaf = null
+
+function startProgress(el) {
+  stopProgress()
+  function tick() {
+    const audio = window._previewAudio
+    if (audio && !audio.paused && audio.duration) {
+      el.style.width = (audio.currentTime / audio.duration * 100) + '%'
+    }
+    _progressRaf = requestAnimationFrame(tick)
+  }
+  _progressRaf = requestAnimationFrame(tick)
+}
+
+function stopProgress() {
+  if (_progressRaf) { cancelAnimationFrame(_progressRaf); _progressRaf = null }
+}
+
+window.togglePreview = function(btn, url, progressEl) {
   if (window._previewAudio && window._previewBtn === btn) {
     if (window._previewAudio.paused) {
       window._previewAudio.play()
       btn.innerHTML = pauseIcon
       btn.classList.add("playing")
+      if (progressEl) startProgress(progressEl)
     } else {
       window._previewAudio.pause()
       btn.innerHTML = playIcon
       btn.classList.remove("playing")
+      stopProgress()
     }
     return
   }
   stopCurrentAudio()
+  stopProgress()
   const audio = new Audio(url)
   window._previewAudio = audio
   window._previewBtn = btn
   btn.innerHTML = pauseIcon
   btn.classList.add("playing")
   audio.play()
+  if (progressEl) startProgress(progressEl)
   audio.onended = () => {
     btn.innerHTML = playIcon
     btn.classList.remove("playing")
     window._previewAudio = null
     window._previewBtn = null
+    stopProgress()
+    if (progressEl) progressEl.style.width = '0%'
   }
 }
 

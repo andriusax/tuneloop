@@ -1,0 +1,24 @@
+[    3905ms] [ERROR] Access to fetch at 'https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=771c1be189fa9a014a2c0f8db533eaaa' (redirected from 'https://127.0.0.1:3000/auth/spotify') from origin 'https://127.0.0.1:3000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://127.0.0.1:3000/:0
+[    3905ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://accounts.spotify.com/authorize?client_id=593c91fdf0b94669aaccd2da4386daa2&response_type=code&redirect_uri=https%3A%2F%2F127.0.0.1%3A3000%2Fauth%2Fspotify%2Fcallback&scope=user-read-private+user-read-email+playlist-read-private+user-library-read+user-library-modify&state=771c1be189fa9a014a2c0f8db533eaaa:0
+[    3912ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[    5067ms] TypeError: Failed to fetch
+    at W (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:7238)
+    at z.perform (https://127.0.0.1:3000/assets/turbo.min-9fd88cd5.js:5:9017)
+[    5558ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[   10240ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  118730ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  120894ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  160885ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  164053ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  177087ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  186054ms] Failed to load because no supported source was found.
+[  192082ms] The element has no supported sources.
+[  193091ms] The element has no supported sources.
+[  197927ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  203267ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  204581ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
+[  205763ms] Failed to load because no supported source was found.
+[  256807ms] The element has no supported sources.
+[  292963ms] [LOG] Navbar controller connected @ https://127.0.0.1:3000/assets/controllers/navbar_controller-a58d0dea.js:7
