@@ -110,6 +110,8 @@ class TrackAnalysesController < ApplicationController
   # GET /track_analyses/:id
   def show
     @analysis = current_user.track_analyses.find(params[:id])
+    @preview_url = DeezerService.preview_url(track_name: @analysis.track_name, artist_name: @analysis.artist_name)
+    @preview_url ||= @analysis.preview_url
   end
 
   # POST /track_analyses/save_track
@@ -123,7 +125,7 @@ class TrackAnalysesController < ApplicationController
 
   # GET /track_analyses/similar
   def similar
-    features = Data.define(:tempo, :energy, :danceability, :valence, :acousticness, :instrumentalness, :speechiness, :liveness).new(
+    features = Data.define(:tempo, :energy, :danceability, :valence, :acousticness, :instrumentalness, :speechiness, :liveness, :loudness).new(
       tempo:            params[:tempo].to_f,
       energy:           params[:energy].to_f,
       danceability:     params[:danceability].to_f,
@@ -131,7 +133,8 @@ class TrackAnalysesController < ApplicationController
       acousticness:     params[:acousticness].to_f,
       instrumentalness: params[:instrumentalness].to_f,
       speechiness:      params[:speechiness].to_f,
-      liveness:         params[:liveness].to_f
+      liveness:         params[:liveness].to_f,
+      loudness:         params[:loudness].to_f
     )
     @similar_tracks = SpotifyTracksDataset.similar_to(features, limit: 10, exclude_name: params[:exclude_name])
 

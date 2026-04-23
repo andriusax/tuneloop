@@ -6,7 +6,7 @@
         <% @similar_tracks.each do |track| %>
           <% art_url = @artwork[track.spotify_id] %>
           <% preview_url = @previews[track.spotify_id] %>
-          <% match_pct = [(1 - Math.sqrt(track.distance.to_f) / Math.sqrt(11)) * 100, 0].max.round %>
+          <% match_pct = [(1 - Math.sqrt(track.distance.to_f) / Math.sqrt(12)) * 100, 0].max.round %>
           <% match_tier = match_pct >= 80 ? "high" : match_pct >= 60 ? "mid" : "low" %>
           <li class="rec-track">
             <% if art_url.present? %>

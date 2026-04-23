@@ -53,7 +53,7 @@ class MoodsController < ApplicationController
 
   def find_by_similarity(source, mood)
     target = MOOD_TARGETS[mood]
-    anchor = Data.define(:tempo, :energy, :danceability, :valence, :acousticness, :instrumentalness, :speechiness, :liveness).new(
+    anchor = Data.define(:tempo, :energy, :danceability, :valence, :acousticness, :instrumentalness, :speechiness, :liveness, :loudness).new(
       tempo:            source.tempo || 120.0,
       energy:           target[:energy],
       danceability:     source.danceability || 0.5,
@@ -61,7 +61,8 @@ class MoodsController < ApplicationController
       acousticness:     source.acousticness || 0.5,
       instrumentalness: source.instrumentalness || 0.0,
       speechiness:      source.speechiness || 0.05,
-      liveness:         source.liveness || 0.1
+      liveness:         source.liveness || 0.1,
+      loudness:         source.loudness || -10.0
     )
     results = SpotifyTracksDataset.similar_to(anchor, limit: 5, exclude_name: source.track_name)
     results.sample

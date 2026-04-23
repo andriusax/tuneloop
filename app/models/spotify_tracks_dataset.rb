@@ -20,6 +20,7 @@ class SpotifyTracksDataset < ApplicationRecord
     instrumentalness = analysis.instrumentalness.to_f
     speechiness      = analysis.speechiness.to_f
     liveness         = analysis.liveness.to_f
+    loudness_norm    = ((analysis.loudness || -10.0) + 60.0) / 60.0
 
     distance_sql = <<~SQL
       (
@@ -30,7 +31,8 @@ class SpotifyTracksDataset < ApplicationRecord
         (acousticness - #{acousticness}) * (acousticness - #{acousticness}) +
         (instrumentalness - #{instrumentalness}) * (instrumentalness - #{instrumentalness}) +
         (speechiness - #{speechiness}) * (speechiness - #{speechiness}) +
-        (liveness - #{liveness}) * (liveness - #{liveness})
+        (liveness - #{liveness}) * (liveness - #{liveness}) +
+        ((loudness + 60.0) / 60.0 - #{loudness_norm}) * ((loudness + 60.0) / 60.0 - #{loudness_norm})
       )
     SQL
 

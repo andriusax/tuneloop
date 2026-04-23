@@ -685,9 +685,34 @@ button, input, select { font: inherit; }
   box-shadow: 0 0 0 3px rgba(29,185,84,0.2);
 }
 
+/* ── Slider with original-value marker ──────────────────────── */
+.slider-wrap {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.slider-marker {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 28px;
+  background: rgba(255,255,255,0.45);
+  border-radius: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.feature-card__value--at-original {
+  color: var(--green) !important;
+  transition: color 0.15s ease;
+}
+
 /* ── Get Similar actions bar ─────────────────────────────────── */
 .similar-actions {
   margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .btn-similar {
@@ -714,6 +739,27 @@ button, input, select { font: inherit; }
 }
 
 .btn-similar:active { transform: scale(0.97); }
+
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--gray-muted);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.btn-reset:hover {
+  color: var(--white);
+  border-color: var(--surface-4);
+}
 
 .error-banner {
   background: rgba(220,60,60,0.08);

@@ -8,9 +8,16 @@
     <p class="track-hero__label">Audio Analysis · ReccoBeats</p>
     <h1 class="track-hero__title"><%= @analysis.track_name %></h1>
     <p class="track-hero__meta"><%= @analysis.artist_name %> &nbsp;·&nbsp; <%= @analysis.album_name %></p>
-    <% if @analysis.analysed? %>
-      <span class="badge badge--premium" style="margin-top:0.75rem">Analysed</span>
-    <% end %>
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-top:0.75rem;">
+      <% if @analysis.analysed? %>
+        <span class="badge badge--premium">Analysed</span>
+      <% end %>
+      <% if @preview_url.present? %>
+        <button class="mood-source-track__play" onclick="togglePreview(this, '<%= @preview_url %>')" aria-label="Play preview">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      <% end %>
+    </div>
   </div>
 </div>
 

@@ -120,6 +120,50 @@ window.saveTrack = function(btn, spotifyId) {
   .catch(() => btn.classList.remove("saving"))
 }
 
+window.onSliderInput = function(input) {
+  const display = document.getElementById(input.dataset.display)
+  if (!display) return
+  const val = parseFloat(input.value)
+  const orig = parseFloat(input.dataset.original)
+  display.textContent = input.dataset.format === 'pct'
+    ? Math.round(val * 100) + '%'
+    : input.dataset.format === 'db'
+      ? val.toFixed(1) + ' dB'
+      : Math.round(val)
+  const tolerance = input.dataset.format === 'db' ? 0.1 : 0.005
+  const atOriginal = Math.abs(val - orig) < tolerance
+  display.classList.toggle('feature-card__value--at-original', atOriginal)
+}
+
+window.resetSliders = function() {
+  document.querySelectorAll('.feature-slider[data-original]').forEach(slider => {
+    slider.value = slider.dataset.original
+    slider.dispatchEvent(new Event('input'))
+  })
+}
+
+function positionSliderMarkers() {
+  document.querySelectorAll('.feature-slider[data-original]').forEach(slider => {
+    const marker = slider.parentElement.querySelector('.slider-marker')
+    if (!marker) return
+    const pct = parseFloat(marker.dataset.pct) / 100
+    const thumbWidth = 16
+    const trackWidth = slider.offsetWidth
+    const px = pct * (trackWidth - thumbWidth) + thumbWidth / 2
+    marker.style.left = px + 'px'
+  })
+}
+
+// Initialise slider display colours and marker positions on page load
+document.addEventListener("turbo:load", () => {
+  document.querySelectorAll('.feature-slider[data-original]').forEach(slider => {
+    slider.dispatchEvent(new Event('input'))
+  })
+  positionSliderMarkers()
+})
+
+window.addEventListener("resize", positionSliderMarkers)
+
 // Stop playback on any Turbo navigation
 document.addEventListener("turbo:visit", stopCurrentAudio)
 

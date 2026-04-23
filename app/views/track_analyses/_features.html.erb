@@ -8,22 +8,36 @@
       <div class="feature-card__value" id="display-tempo">
         <%= analysis.tempo ? "%.0f" % analysis.tempo : "120" %>
       </div>
-      <input class="feature-slider" type="range" name="tempo" min="40" max="220" step="1"
-             value="<%= analysis.tempo ? analysis.tempo.round : 120 %>"
-             oninput="document.getElementById('display-tempo').textContent = Math.round(this.value)">
+      <% tempo_val = analysis.tempo ? analysis.tempo.round : 120 %>
+      <% tempo_pct = ((tempo_val - 40).to_f / (220 - 40) * 100).round(2) %>
+      <div class="slider-wrap">
+        <div class="slider-marker" data-pct="<%= tempo_pct %>"></div>
+        <input class="feature-slider" type="range" name="tempo" min="40" max="220" step="1"
+               value="<%= tempo_val %>"
+               data-original="<%= tempo_val %>"
+               data-display="display-tempo"
+               data-format="int"
+               oninput="onSliderInput(this)">
+      </div>
       <div class="feature-card__desc">Beats per minute</div>
     </div>
 
     <div class="feature-card">
       <div class="feature-card__label">Loudness</div>
-      <div class="feature-card__value feature-card__value--sm">
+      <div class="feature-card__value feature-card__value--sm" id="display-loudness">
         <%= analysis.loudness.present? ? "#{"%.1f" % analysis.loudness} dB" : "—" %>
       </div>
-      <% if analysis.loudness.present? %>
-        <div class="feature-bar">
-          <div class="feature-bar__fill" style="width: <%= [((analysis.loudness + 60) / 60.0 * 100).round, 100].min %>%"></div>
-        </div>
-      <% end %>
+      <% loudness_val = analysis.loudness.present? ? analysis.loudness.round(1) : -10.0 %>
+      <% loudness_pct = (((loudness_val + 60) / 60.0) * 100).round(2) %>
+      <div class="slider-wrap">
+        <div class="slider-marker" data-pct="<%= loudness_pct %>"></div>
+        <input class="feature-slider" type="range" name="loudness" min="-60" max="0" step="0.5"
+               value="<%= loudness_val %>"
+               data-original="<%= loudness_val %>"
+               data-display="display-loudness"
+               data-format="db"
+               oninput="onSliderInput(this)">
+      </div>
       <div class="feature-card__desc">Average amplitude · range −60 to 0 dB</div>
     </div>
 
@@ -41,14 +55,21 @@
       [ "Speechiness",      "speechiness",       analysis.speechiness,      "Presence of spoken words — above 0.66 = mostly speech (podcast, rap)" ],
       [ "Liveness",         "liveness",          analysis.liveness,         "Probability of a live audience being present — above 0.8 = very likely live" ],
     ].each do |label, key, value, desc| %>
+      <% pct = value.present? ? (value.to_f * 100).round(2) : 50 %>
       <div class="feature-card">
         <div class="feature-card__label"><%= label %></div>
         <div class="feature-card__value feature-card__value--sm" id="display-<%= key %>">
           <%= value.present? ? "%.0f%%" % (value * 100) : "—" %>
         </div>
-        <input class="feature-slider" type="range" name="<%= key %>" min="0" max="1" step="0.01"
-               value="<%= value.present? ? value.round(2) : 0.5 %>"
-               oninput="document.getElementById('display-<%= key %>').textContent = Math.round(this.value * 100) + '%'">
+        <div class="slider-wrap">
+          <div class="slider-marker" data-pct="<%= pct %>"></div>
+          <input class="feature-slider" type="range" name="<%= key %>" min="0" max="1" step="0.01"
+                 value="<%= value.present? ? value.round(2) : 0.5 %>"
+                 data-original="<%= value.present? ? value.round(2) : 0.5 %>"
+                 data-display="display-<%= key %>"
+                 data-format="pct"
+                 oninput="onSliderInput(this)">
+        </div>
         <div class="feature-card__desc"><%= desc %></div>
       </div>
     <% end %>
@@ -59,6 +80,7 @@
 
   <div class="similar-actions">
     <button type="submit" class="btn-similar">Get Similar</button>
+    <button type="button" class="btn-reset" onclick="resetSliders()">Reset</button>
   </div>
 
 <% end %>
