@@ -7,7 +7,8 @@ Rails.application.routes.draw do
   delete "/logout",              to: "sessions#destroy", as: :logout
 
   get "/dashboard",    to: "dashboard#show",      as: :dashboard
-  get "/playlists",    to: "playlists#index",     as: :playlists
+  get "/playlists",        to: "playlists#index", as: :playlists
+  get "/playlists/:id",    to: "playlists#show",  as: :playlist
   get  "/tracks",         to: "tracks#index",   as: :tracks
   get  "/tracks/preview", to: "tracks#preview"
   post "/tracks/sync",    to: "tracks#sync",    as: :sync_tracks

@@ -17,7 +17,7 @@
 <% else %>
   <div class="playlist-grid">
     <% @playlists.each do |playlist| %>
-      <div class="playlist-card">
+      <%= link_to playlist_path(playlist["id"]), class: "playlist-card" do %>
         <% image = playlist.dig("images", 0, "url") %>
         <% if image %>
           <img src="<%= image %>" alt="<%= playlist["name"] %>" class="playlist-card__img">
@@ -35,7 +35,7 @@
             by <%= playlist.dig("owner", "display_name") %>
           <% end %>
         </div>
-      </div>
+      <% end %>
     <% end %>
   </div>
 <% end %>

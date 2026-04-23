@@ -1,0 +1,82 @@
+<% content_for :title, @playlist ? @playlist["name"] : "Playlist" %>
+
+<div class="track-hero">
+  <% image = @playlist&.dig("images", 0, "url") %>
+  <% if image %>
+    <img src="<%= image %>" alt="<%= @playlist["name"] %>" class="track-hero__art">
+  <% end %>
+  <div class="track-hero__info">
+    <p class="track-hero__label">Playlist</p>
+    <h1 class="track-hero__title"><%= @playlist&.dig("name") %></h1>
+    <p class="track-hero__meta">
+      <%= @tracks.size %> track<%= @tracks.size == 1 ? "" : "s" %>
+      <% owner = @playlist&.dig("owner", "display_name") %>
+      <% if owner.present? %>&nbsp;·&nbsp; by <%= owner %><% end %>
+    </p>
+  </div>
+</div>
+
+<% if @error %>
+  <div class="error-banner" style="margin: 0 2.5rem 1.5rem">Could not load tracks: <%= @error %></div>
+<% elsif @tracks.empty? %>
+  <div class="empty-state">
+    <p class="empty-state__title">No tracks</p>
+    <p>This playlist appears to be empty.</p>
+  </div>
+<% else %>
+  <div class="tracks-section">
+    <table class="tracks-table">
+      <thead>
+        <tr>
+          <th class="th-num">#</th>
+          <th></th>
+          <th>Title</th>
+          <th class="th-album">Album</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @tracks.each_with_index do |item, i| %>
+          <% track = item["track"] %>
+          <% next if track.nil? %>
+          <tr>
+            <td class="track-row__num track-row__num--play">
+              <span class="track-row__index"><%= i + 1 %></span>
+              <% preview = track["preview_url"] %>
+              <% if preview.present? %>
+                <button class="track-row__play" onclick="togglePreview(this, '<%= preview %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% else %>
+                <button class="track-row__play" onclick="fetchAndPlay(this, '<%= j track["name"] %>', '<%= j track["artists"]&.map { |a| a["name"] }&.join(", ") %>')" aria-label="Play preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              <% end %>
+            </td>
+            <td class="track-row__art">
+              <% art = track.dig("album", "images", -1, "url") || track.dig("album", "images", 0, "url") %>
+              <% if art %>
+                <img src="<%= art %>" alt="<%= track.dig("album", "name") %>">
+              <% end %>
+            </td>
+            <td>
+              <span class="track-row__title"><%= track["name"] %></span>
+              <span class="track-row__artist"><%= track["artists"]&.map { |a| a["name"] }&.join(", ") %></span>
+            </td>
+            <td class="track-row__album"><%= track.dig("album", "name") %></td>
+            <td>
+              <% url = track.dig("external_urls", "spotify") %>
+              <% if url %>
+                <a href="<%= url %>" target="_blank" rel="noopener" class="track-row__link">Open ↗</a>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<div style="padding: 0 2.5rem 2rem">
+  <%= link_to "← Back to Playlists", playlists_path, class: "mood-match__back-link" %>
+</div>

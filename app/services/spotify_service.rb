@@ -18,6 +18,20 @@ class SpotifyService
     JSON.parse(response.body)["items"] || []
   end
 
+  def playlist_tracks(playlist_id)
+    items = []
+    path  = "playlists/#{playlist_id}/tracks?limit=50"
+    loop do
+      response = @conn.get(path)
+      raise_errors(response)
+      page = JSON.parse(response.body)
+      items.concat(page["items"] || [])
+      break if page["next"].blank?
+      path = page["next"].sub(BASE_URL, "")
+    end
+    items
+  end
+
   def tracks(ids)
     return [] if ids.empty?
     response = @conn.get("tracks?ids=#{ids.first(50).join(",")}")
