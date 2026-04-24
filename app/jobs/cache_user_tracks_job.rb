@@ -23,6 +23,13 @@ class CacheUserTracksJob < ApplicationJob
 
       Rails.cache.write(cache_key(user_id), all_items, expires_in: CACHE_TTL)
       Rails.cache.delete(running_key)
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "user_#{user_id}_saved_tracks",
+        target:  "saved_tracks",
+        partial: "tracks/table",
+        locals:  { tracks: all_items, loading_more: false }
+      )
     rescue SpotifyService::RateLimitError
       Rails.cache.write(running_key, true, expires_in: RUNNING_TTL)
       raise
