@@ -10,7 +10,7 @@ class MoodsController < ApplicationController
     "happy"     => { valence: 0.8,  energy: 0.8  },
     "calm"      => { valence: 0.75, energy: 0.2  },
     "romantic"  => { valence: 0.65, energy: 0.35 },
-    "neutral"   => { valence: 0.5,  energy: 0.5  },
+    "neutral"   => { valence: 0.5,  energy: 0.5  }
   }.freeze
 
   def select

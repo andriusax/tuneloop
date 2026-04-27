@@ -35,7 +35,7 @@ class TrackAnalysis < ApplicationRecord
     [ "energetic", ->(v, e) { e > 0.6 && v < 0.6 } ],
     [ "happy",     ->(v, e) { v > 0.6 && e > 0.6 } ],
     [ "calm",      ->(v, e) { v > 0.6 && e < 0.4 } ],
-    [ "romantic",  ->(v, e) { v > 0.5 && v < 0.8 && e < 0.5 } ],
+    [ "romantic",  ->(v, e) { v > 0.5 && v < 0.8 && e < 0.5 } ]
   ].freeze
 
   def mood
